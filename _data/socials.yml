@@ -1,0 +1,7 @@
+# Social links shown on the about page and in search.
+# Supported keys: https://github.com/al-org-dev/jekyll-socials
+email: t.kramer@berkeley.edu # your email address
+github_username: t-kramer # your GitHub user name
+linkedin_username: tobias-kramer-69684611b # your LinkedIn user name
+scholar_userid: 4scnFOQAAAAJ # your Google Scholar ID
+rss_icon: true # comment this line to hide the RSS icon

@@ -1,0 +1,31 @@
+<div class="teaching mt-3">
+  {% for course in site.data.teaching limit: include.limit %}
+    <div class="row mb-4">
+      <div class="col-sm-3">
+        <p class="mb-1">
+          <strong>{{ course.period }}</strong>
+        </p>
+        <p class="text-muted mb-0">{{ course.role }}</p>
+      </div>
+      <div class="col-sm-9">
+        <h5 class="mb-1">
+          {% if course.url %}
+            <a href="{{ course.url }}" style="color: inherit">{{ course.title }}</a>
+          {% else %}
+            {{ course.title }}
+          {% endif %}
+          {% if course.code %}
+            <span class="text-muted">({{ course.code }})</span>
+          {% endif %}
+        </h5>
+        <p class="mb-1">
+          {% if course.level %}{{ course.level }}, {% endif %}{{ course.institution }}, {{ course.location }}
+        </p>
+        <p>{{ course.description }}</p>
+      </div>
+    </div>
+    {% if forloop.last == false %}
+      <hr>
+    {% endif %}
+  {% endfor %}
+</div>

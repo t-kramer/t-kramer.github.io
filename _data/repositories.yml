@@ -1,9 +1,10 @@
 github_users:
   - t-kramer
 
+repo_description_lines_max: 2
+
 github_repos:
   - t-kramer/climateBOX
-  - t-kramer/revC-calibration-tool
+  - t-kramer/beat
+  - t-kramer/comfortSIM
   - t-kramer/paper-field-study-23
-  - t-kramer/comfortDAT
-

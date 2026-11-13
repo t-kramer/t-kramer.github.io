@@ -1,0 +1,29 @@
+# Courses shown on /teaching/ and (first entries) on the home page. Newest first.
+- title: Advanced Building Science
+  code: DAN104
+  level: Master of Architecture
+  institution: Queensland University of Technology (QUT)
+  location: Brisbane, Australia
+  period: 2021 – 2023
+  role: Lectures & computer labs
+  url: https://www.qut.edu.au/study/unit?unitCode=DAN104
+  description: >
+    Buildings are major energy consumers, and most of that energy is used during operation. This unit helps future
+    architects develop the scientific knowledge and practical skills to create sustainable, high-performing buildings.
+    Through hands-on activities and simulations, students explore natural ways of controlling indoor conditions for
+    maximum comfort and minimal energy use, and learn to evaluate and optimise their designs with building science and
+    simulation tools. I lectured on the physics of high-performance buildings and ran computer labs on parametric
+    environmental modelling for high-performance design.
+
+- title: Environmental Principles of Architectural Design
+  code: DAB211
+  level: Bachelor of Architecture
+  institution: Queensland University of Technology (QUT)
+  location: Brisbane, Australia
+  period: 2020 – 2023
+  role: Lectures, computer labs & tutorials
+  url: https://www.qut.edu.au/study/unit?unitCode=DAB211
+  description: >
+    An introduction to building physics for architecture students. I gave lectures introducing building physics, ran
+    computer labs on parametric building performance simulation, and taught tutorials on climate analysis, visual
+    comfort, thermal comfort and energy use.

@@ -2,17 +2,19 @@
 layout: page
 permalink: /publications/
 title: publications
-description: publications by categories in reversed chronological order.
-years: [ 2024, 2023, 2022, 2021 ]
+description: Publications in reverse chronological order. An up-to-date list is also on <a href='https://scholar.google.com/citations?user=4scnFOQAAAAJ'>Google Scholar</a>.
 nav: true
-nav_order: 1
+nav_order: 2
 ---
+
 <!-- _pages/publications.md -->
+
+<!-- Bibsearch Feature -->
+
+{% include bib_search.liquid %}
+
 <div class="publications">
 
-{%- for y in page.years %}
-  <h2 class="year">{{y}}</h2>
-  {% bibliography -f papers -q @*[year={{y}}]* %}
-{% endfor %}
+{% bibliography %}
 
 </div>
