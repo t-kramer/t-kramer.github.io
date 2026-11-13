@@ -1,0 +1,511 @@
+/*******************************************************************************
+ * Site styles, modelled on the layout of joshuacyang.com:
+ * sand paper background, brick-red serif headings, teal links, monospace nav,
+ * ruled section breaks and quiet, outlined publication badges.
+ ******************************************************************************/
+
+// Title font for the name (home page heading and navbar brand).
+// Swap here; the font is loaded via `third_party_libraries.google_fonts` in _config.yml.
+:root {
+  --title-font: "Space Grotesk", "Inter", sans-serif;
+  --heading-font: "Newsreader", Georgia, "Times New Roman", serif;
+  --body-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono-font: "JetBrains Mono", ui-monospace, monospace;
+}
+
+// Palette
+:root {
+  --global-bg-color: #fcfaf5;
+  --global-card-bg-color: #fffefb;
+  --global-code-bg-color: #efe6d3;
+  --global-text-color: #292b25;
+  --global-text-color-light: #6b6553;
+  --global-theme-color: #1a3a6e;
+  --global-hover-color: #1a3a6e;
+  --global-hover-text-color: #fdf9f1;
+  --global-divider-color: #e0d8c6;
+  --global-footer-bg-color: #292b25;
+  --global-footer-text-color: #d9cfb9;
+  --global-footer-link-color: #f8f2e6;
+  --global-heading-color: #1a3a6e;
+  --global-link-color: #2b6cb0;
+  --site-outline: #292b25;
+  --site-gold: #d9a747;
+  --site-camel: #998650;
+  --site-accent: #6f9fd0;
+  --site-line: rgba(43, 108, 176, 0.18);
+  --site-grid: rgba(89, 99, 78, 0.045);
+}
+
+html[data-theme="dark"] {
+  --global-bg-color: #252720;
+  --global-card-bg-color: #31342b;
+  --global-code-bg-color: #31342b;
+  --global-text-color: #f2e6ce;
+  --global-text-color-light: #c3bba8;
+  --global-theme-color: #a9c4ea;
+  --global-hover-color: #efc36a;
+  --global-hover-text-color: #252720;
+  --global-divider-color: #656653;
+  --global-footer-bg-color: #1c1d18;
+  --global-footer-text-color: #c3bba8;
+  --global-footer-link-color: #f2e6ce;
+  --global-heading-color: #a9c4ea;
+  --global-link-color: #7fb2e5;
+  --site-outline: #d5cbb5;
+  --site-gold: #907035;
+  --site-camel: #c9b47a;
+  --site-line: rgba(127, 178, 229, 0.22);
+  --site-grid: rgba(215, 219, 193, 0.035);
+}
+
+// Type
+html,
+body {
+  font-family: var(--body-font);
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+// Body text a step below the 16px root; headings and nav are sized in rem, so they stay put.
+body {
+  font-size: 0.9375rem;
+}
+
+// Faint drafting grid behind everything except the navbar
+body {
+  background-image:
+    linear-gradient(var(--site-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--site-grid) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+@media print {
+  body {
+    background-image: none;
+  }
+}
+
+b,
+strong {
+  font-weight: 600;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--heading-font);
+  color: var(--global-heading-color);
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+a {
+  color: var(--global-link-color);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+
+  &:hover {
+    color: var(--global-hover-color);
+  }
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--global-link-color);
+  outline-offset: 5px;
+}
+
+// Navbar
+.navbar {
+  background-color: var(--global-bg-color);
+  border-bottom: 1px solid var(--global-divider-color);
+  box-shadow: none;
+  opacity: 1;
+}
+
+.navbar.navbar-light {
+  .navbar-brand.title {
+    font-family: var(--title-font);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--global-heading-color);
+
+    span {
+      color: inherit;
+      font-weight: inherit;
+    }
+  }
+
+  .navbar-nav .nav-item .nav-link {
+    font-family: var(--mono-font);
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+
+  .navbar-nav .nav-item.active > .nav-link {
+    font-weight: 500;
+    color: var(--global-theme-color);
+    text-decoration: underline;
+    text-underline-offset: 0.45em;
+  }
+
+  .navbar-brand.social {
+    font-size: 0.95rem;
+  }
+
+  .navbar-brand.social a {
+    color: var(--global-text-color);
+
+    &:hover {
+      color: var(--global-theme-color);
+    }
+  }
+}
+
+// Page headers
+.post-header {
+  .post-title {
+    font-weight: 600;
+  }
+
+  .post-description {
+    color: var(--global-text-color);
+  }
+}
+
+// Home page
+.about-page .post-header {
+  border-bottom: 1px solid var(--global-divider-color);
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+
+  .post-title {
+    font-family: var(--title-font);
+    font-size: clamp(2.25rem, 7vw, 3.5rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.3;
+    margin-bottom: 1rem;
+
+    span {
+      color: inherit;
+      font-weight: inherit;
+    }
+  }
+
+  .desc {
+    font-size: 0.9375rem;
+    margin-bottom: 0;
+  }
+}
+
+.profile {
+  img {
+    border: 1px solid var(--global-divider-color);
+    border-radius: 2px !important;
+    box-shadow: none !important;
+  }
+
+}
+
+// Smaller portrait than the al-folio default (30%), as on the reference site
+.profile {
+  max-width: 200px;
+}
+
+@media (min-width: 576px) {
+  .profile {
+    width: 20%;
+    max-width: none;
+  }
+}
+
+article > h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 3rem 0 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--global-divider-color);
+}
+
+// News
+.news table th {
+  font-weight: 600;
+  color: var(--global-text-color);
+}
+
+.news table td a {
+  color: var(--global-link-color);
+
+  &:hover {
+    color: var(--global-hover-color);
+  }
+}
+
+// Publications
+.publications {
+  h2.bibliography {
+    font-family: var(--heading-font);
+    font-weight: 600;
+    color: var(--site-camel);
+    border-top: 1px solid var(--site-line);
+  }
+
+  ol.bibliography li {
+    border-bottom: 1px solid var(--site-line);
+    margin-bottom: 1.4rem;
+    padding-bottom: 1.4rem;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    .preview {
+      border: 1px solid var(--global-divider-color);
+      box-shadow: none;
+    }
+
+    .abbr abbr {
+      background-color: var(--global-card-bg-color) !important;
+      border-left: 3px solid var(--site-camel);
+      border-radius: 0 !important;
+      box-shadow: 0 1px 2px rgba(41, 43, 37, 0.12);
+      color: var(--site-camel) !important;
+      font-size: 0.75rem;
+      padding: 0.3em 0.4em;
+
+      a,
+      div {
+        color: var(--site-camel) !important;
+      }
+    }
+
+    .title {
+      font-weight: 600;
+    }
+
+    .author {
+      a {
+        border-bottom: 1px dashed var(--site-accent);
+      }
+
+      > em {
+        border-bottom: 1px solid;
+        font-style: normal;
+      }
+    }
+
+    .links a.btn {
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--site-line);
+      border-radius: 0;
+      box-shadow: none;
+      color: var(--global-text-color);
+      font-size: 0.64rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.2rem 0;
+      margin: 0 0.9rem 0 0;
+
+      &:hover {
+        color: var(--site-camel);
+        border-color: var(--site-accent);
+      }
+    }
+  }
+}
+
+// Projects
+.projects {
+  h2.category {
+    font-family: var(--heading-font);
+    font-weight: 600;
+    color: var(--site-camel);
+    border-bottom-color: var(--site-line);
+  }
+
+  .card {
+    background-color: var(--global-card-bg-color);
+    border: 1px solid var(--global-divider-color);
+    border-radius: 2px;
+    box-shadow: none;
+
+    &:hover {
+      border-color: var(--site-outline);
+    }
+
+    .card-title {
+      font-family: var(--heading-font);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--global-heading-color);
+    }
+
+    .card-text {
+      color: var(--global-text-color);
+    }
+  }
+
+  h5 a {
+    font-family: var(--heading-font);
+    font-weight: 600;
+  }
+
+  img.z-depth-1,
+  .z-depth-1 img {
+    border: 1px solid var(--global-divider-color);
+    box-shadow: none;
+  }
+}
+
+.projects .read-more {
+  margin: 0;
+  padding: 0.2rem 0.6rem;
+  font-family: var(--mono-font);
+  font-size: 0.75rem;
+  color: var(--global-bg-color);
+  background-color: var(--global-theme-color);
+  border-radius: 2px;
+
+  &:hover {
+    color: var(--global-bg-color);
+    background-color: var(--global-link-color);
+  }
+}
+
+// Highlight card on the home page: a flat panel with a second, offset slab beneath it.
+.highlight-card {
+  --slab-x: 7px;
+  --slab-y: 7px;
+  margin: 2.5rem 10px 3rem 0;
+  padding: 1.5rem 1.6rem 1.25rem;
+  background: var(--global-card-bg-color);
+  border: 2px solid var(--site-outline);
+  border-radius: 3px;
+  box-shadow:
+    var(--slab-x) var(--slab-y) 0 0 var(--site-accent),
+    var(--slab-x) var(--slab-y) 0 2px var(--site-outline);
+  transition:
+    transform 180ms ease-out,
+    box-shadow 180ms ease-out;
+
+  h2 {
+    font-size: 1.35rem;
+    font-weight: 600;
+    margin: 0 0 0.75rem;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+
+  a {
+    font-weight: 600;
+    text-decoration: underline;
+  }
+
+  &:focus-within {
+    transform: translate(-2px, -2px);
+    --slab-x: 9px;
+    --slab-y: 9px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .highlight-card:hover {
+    transform: translate(-2px, -2px);
+    --slab-x: 9px;
+    --slab-y: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .highlight-card {
+    transition: none;
+    transform: none !important;
+  }
+}
+
+// Teaching
+.teaching h5 {
+  font-weight: 600;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--global-divider-color);
+}
+
+// Social links at the bottom of the home page: text-sized, link-coloured
+article .social {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--global-divider-color);
+
+  .contact-icons {
+    font-size: 1rem;
+
+    a {
+      margin: 0 0.4rem;
+
+      i::before {
+        color: var(--global-link-color);
+      }
+
+      &:hover i::before {
+        color: var(--global-theme-color);
+      }
+    }
+  }
+
+  .contact-note {
+    font-size: 0.8rem;
+    color: var(--global-text-color-light);
+  }
+}
+
+// Thermal occupants (home page margins)
+.occupants-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.occupants-toggle {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 10;
+  padding: 0.2rem 0.55rem;
+  font-family: var(--mono-font);
+  font-size: 0.75rem;
+  color: var(--global-text-color-light);
+  background: var(--global-card-bg-color);
+  border: 1px solid var(--global-divider-color);
+  border-radius: 2px;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--global-theme-color);
+    border-color: var(--global-theme-color);
+  }
+}
+
+@media print {
+  .occupants-canvas,
+  .occupants-toggle {
+    display: none;
+  }
+}
+
+// Footer
+footer.fixed-bottom,
+footer.sticky-bottom {
+  font-family: var(--body-font);
+}

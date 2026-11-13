@@ -1,7 +1,7 @@
 ---
 layout: default
 ---
-<div class="post">
+<div class="post about-page">
   <header class="post-header">
     <h1 class="post-title">
       {% if site.title == 'blank' %}
@@ -25,8 +25,8 @@ layout: default
             {% assign profile_image_class = 'img-fluid z-depth-1
       rounded' %}
           {% endif %}
-          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
-      30vw, 95vw"{% endcapture %}
+          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.2}}px, (min-width: 576px)
+      20vw, 200px"{% endcapture %}
           {%
             include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
             cache_bust=true
@@ -87,6 +87,20 @@ layout: default
 
         <div class="contact-note">{{ site.contact_note }}</div>
       </div>
+    {% endif %}
+
+    <!-- Thermal occupants (margins only; see assets/js/thermal-occupants.js) -->
+    {% if page.occupants %}
+      <canvas class="occupants-canvas" aria-hidden="true"></canvas>
+      <button
+        type="button"
+        class="occupants-toggle"
+        title="Pixel occupants in a drifting temperature field. Each has their own neutral temperature, wears a jacket when they feel cool, and reports their ASHRAE thermal sensation vote."
+        hidden
+      >
+        occupants: on
+      </button>
+      <script defer src="{{ '/assets/js/thermal-occupants.js' | relative_url | bust_file_cache }}"></script>
     {% endif %}
 
     {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}
