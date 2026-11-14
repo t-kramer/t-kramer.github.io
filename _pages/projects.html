@@ -1,0 +1,43 @@
+---
+layout: page
+title: projects
+permalink: /projects/
+description: Research studies, open-source tools and collaborations, most current first. Filter by status below.
+nav: true
+nav_order: 3
+---
+
+<!-- One entry per file in _projects/, sorted by `importance`. See README.md → "Projects". -->
+{% comment %} Filter by `status` (ongoing / completed); the active filter is kept in the URL hash, e.g. /projects/#ongoing. {% endcomment %}
+<div class="tag-filter" role="group" aria-label="Filter projects by status">
+  <button type="button" class="tag-filter-button" data-tag="all" aria-pressed="true">all</button>
+  <button type="button" class="tag-filter-button" data-tag="ongoing" aria-pressed="false">ongoing</button>
+  <button type="button" class="tag-filter-button" data-tag="completed" aria-pressed="false">completed</button>
+</div>
+<div class="projects project-list">
+  {% assign sorted_projects = site.projects | sort: 'importance' %}
+  {% for project in sorted_projects %}
+    {% if project.redirect %}
+      {% assign project_url = project.redirect %}
+    {% else %}
+      {% assign project_url = project.url | relative_url %}
+    {% endif %}
+    <section class="project-entry" data-tags="{{ project.status }}">
+      <h2 class="category">
+        <a href="{{ project_url }}">{{ project.title }}</a>
+      </h2>
+      {% include project_meta.liquid project=project %}
+      <p>{{ project.description }}</p>
+      <div class="project-buttons">
+        {% for link in project.links %}
+          <a href="{{ link.url }}" class="btn btn-sm z-depth-0 project-link" role="button">{{ link.name }}</a>
+        {% endfor %}
+        {% unless project.redirect %}
+          <a href="{{ project_url }}" class="btn btn-sm z-depth-0 read-more" role="button">Read more</a>
+        {% endunless %}
+      </div>
+    </section>
+  {% endfor %}
+  <p class="tag-filter-empty" hidden>No projects with this status yet.</p>
+</div>
+<script defer src="{{ '/assets/js/tag-filter.js' | relative_url | bust_file_cache }}"></script>

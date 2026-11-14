@@ -1,7 +1,7 @@
 <div class="projects mt-3">
-  {% assign sorted_projects = site.projects | sort: 'importance' %}
+  {% assign featured_projects = site.projects | where: 'featured', true | sort: 'importance' %}
 
-  {% for project in sorted_projects limit: include.limit %}
+  {% for project in featured_projects limit: include.limit %}
     {% if project.redirect %}
       {% assign project_url = project.redirect %}
     {% else %}
@@ -17,6 +17,7 @@
         <h5>
           <a href="{{ project_url }}" style="color: inherit">{{ project.title }}</a>
         </h5>
+        {% include project_meta.liquid project=project %}
         <p>{{ project.description }}</p>
         <a href="{{ project_url }}" class="btn btn-sm z-depth-0 read-more" role="button">Read more</a>
       </div>

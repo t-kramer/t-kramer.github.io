@@ -9,14 +9,12 @@ last_name: Kramer
 contact_note: >
   The best way to reach me is by email.
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Tobias Kramer, postdoctoral researcher at the Center for the Built Environment (CBE), UC Berkeley.
-  Building science, thermal comfort, indoor environmental quality and low-cost sensing.
-footer_text: >
-  Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
-  Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
+  Tobias Kramer, postdoc at the CBE, UC Berkeley.
+  Building science, thermal comfort, indoor environmental quality and low-cost sensing.`
+footer_text:
 keywords: building science, thermal comfort, indoor environmental quality, low-cost sensing, building physics # add your own keywords or leave empty
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
-icon: 🌡️ # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
+icon: 🎓 # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 apple_touch_icon: # image name in /assets/img/ (or a rooted path / absolute URL) used for iOS home-screen bookmarks; needs a real 180x180 PNG, since Safari ignores the emoji favicon above. Left empty, iOS falls back to a screenshot of the page.
 
 url: https://t-kramer.github.io # the base hostname & protocol for your site
@@ -300,6 +298,10 @@ defaults:
       path: "assets"
     values:
       sitemap: false
+  - scope:
+      type: projects
+    values:
+      layout: project
 
 sass:
   style: compressed

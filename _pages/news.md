@@ -2,9 +2,9 @@
 layout: page
 title: news
 permalink: /news/
-description: Announcements and updates, newest first.
+description: Announcements, publications, talks and awards, newest first. Filter by tag below.
 nav: true
 nav_order: 1
 ---
 
-{% include news.liquid %}
+{% include news.liquid filter=true %}

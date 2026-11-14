@@ -1,0 +1,10 @@
+# Allowed values for `role:` in _projects/*.md (see README.md → "Projects").
+# A build warning is printed for any other value (_plugins/project_role_check.rb).
+- name: Lead Researcher
+  meaning: Led the study (design, data collection and analysis), usually as first author.
+- name: Lead Developer
+  meaning: Led building the tool, software or hardware.
+- name: Collaborator
+  meaning: Core team member who shapes the direction (co-investigator, co-lead).
+- name: Contributor
+  meaning: Delivered a defined part of a project led by others.

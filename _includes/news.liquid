@@ -1,0 +1,57 @@
+<div class="news">
+  {% if site.news != blank %}
+    {% assign news_size = site.news | size %}
+    {% if include.filter %}
+      {% comment %} Filter buttons for every tag used in _news/ (see README.md → "News"). {% endcomment %}
+      {% assign news_tags = site.news | map: 'tags' | join: ',' | split: ',' | uniq | sort %}
+      <div class="tag-filter" role="group" aria-label="Filter news by tag">
+        <button type="button" class="tag-filter-button" data-tag="all" aria-pressed="true">all</button>
+        {% for tag in news_tags %}
+          <button type="button" class="tag-filter-button" data-tag="{{ tag }}" aria-pressed="false">{{ tag }}</button>
+        {% endfor %}
+      </div>
+    {% endif %}
+    <div
+      class="table-responsive"
+      {% if include.limit and page.announcements.scrollable and news_size > 3 %}
+        style="max-height: 60vw"
+      {% endif %}
+    >
+      <table class="table table-sm table-borderless">
+        {% assign news = site.news | reverse %}
+        {% if include.limit and page.announcements.limit %}
+          {% assign news_limit = page.announcements.limit %}
+        {% else %}
+          {% assign news_limit = news_size %}
+        {% endif %}
+        {% for item in news limit: news_limit %}
+          <tr class="news-item" data-tags="{{ item.tags | join: ' ' }}">
+            <th scope="row" style="width: 20%">{{ item.date | date: '%b %Y' }}</th>
+            <td>
+              {% if item.inline %}
+                {{ item.content | remove: '<p>' | remove: '</p>' | emojify }}
+              {% else %}
+                <a class="news-title" href="{{ item.url | relative_url }}">{{ item.title }}</a>
+              {% endif %}
+              {% if item.tags.size > 0 %}
+                <span class="tag-labels">
+                  {% for tag in item.tags %}
+                    <span class="tag-label">{{ tag }}</span>
+                  {% endfor %}
+                </span>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </table>
+      {% if include.filter %}
+        <p class="tag-filter-empty" hidden>No news with this tag yet.</p>
+      {% endif %}
+    </div>
+  {% else %}
+    <p>No news so far...</p>
+  {% endif %}
+</div>
+{% if include.filter %}
+  <script defer src="{{ '/assets/js/tag-filter.js' | relative_url | bust_file_cache }}"></script>
+{% endif %}

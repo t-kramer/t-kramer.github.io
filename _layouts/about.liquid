@@ -67,7 +67,7 @@ layout: default
     <!-- Latest projects -->
     {% if page.latest_projects and page.latest_projects.enabled %}
       <h2>
-        <a href="{{ '/projects/' | relative_url }}" style="color: inherit">projects</a>
+        <a href="{{ '/projects/' | relative_url }}" style="color: inherit">selected projects</a>
       </h2>
       {% include latest_projects.liquid limit=page.latest_projects.limit %}
     {% endif %}
@@ -75,7 +75,7 @@ layout: default
     <!-- Teaching -->
     {% if page.teaching and page.teaching.enabled %}
       <h2>
-        <a href="{{ '/teaching/' | relative_url }}" style="color: inherit">teaching</a>
+        <a href="{{ '/teaching/' | relative_url }}" style="color: inherit">recent teaching</a>
       </h2>
       {% include teaching.liquid limit=page.teaching.limit %}
     {% endif %}

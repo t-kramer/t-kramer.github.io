@@ -198,7 +198,7 @@ button:focus-visible {
   }
 
   .desc {
-    font-size: 0.9375rem;
+    font-size: 0.825rem;
     margin-bottom: 0;
   }
 }
@@ -244,6 +244,58 @@ article > h2 {
   &:hover {
     color: var(--global-hover-color);
   }
+}
+
+// Tags: small labels (news tags, project status) and the filter buttons on /news/ and /projects/
+.tag-labels {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-left: 0.35rem;
+  vertical-align: 0.1em;
+}
+
+.tag-label {
+  padding: 0 0.35rem;
+  font-family: var(--mono-font);
+  font-size: 0.7rem;
+  line-height: 1.5;
+  color: var(--site-camel);
+  border: 1px solid var(--site-camel);
+  border-radius: 2px;
+}
+
+.tag-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.tag-filter-button {
+  padding: 0.2rem 0.6rem;
+  font-family: var(--mono-font);
+  font-size: 0.75rem;
+  color: var(--global-theme-color);
+  background: transparent;
+  border: 1px solid var(--global-theme-color);
+  border-radius: 2px;
+  cursor: pointer;
+
+  &:hover,
+  &[aria-pressed="true"] {
+    color: var(--global-bg-color);
+    background: var(--global-theme-color);
+  }
+}
+
+.tag-label.status-ongoing {
+  color: var(--global-link-color);
+  border-color: var(--global-link-color);
+}
+
+[data-tags][hidden] {
+  display: none;
 }
 
 // Publications
@@ -378,6 +430,112 @@ article > h2 {
   }
 }
 
+// One-line "role · period · funder" summary under project titles, status label pushed to the right
+.project-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin: -0.25rem 0 0.5rem;
+  font-family: var(--mono-font);
+  font-size: 0.75rem;
+  color: var(--global-text-color-light);
+
+  .tag-labels {
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+}
+
+// Projects page: a plain list, one titled section per project (no cards)
+.project-list {
+  .project-entry {
+    margin-bottom: 2.5rem;
+  }
+
+  h2.category {
+    margin: 0 0 0.75rem;
+    padding-bottom: 0.35rem;
+    font-size: 1.5rem;
+    text-align: right;
+    border-bottom: 1px solid var(--global-divider-color);
+
+    a {
+      color: var(--global-heading-color);
+
+      &:hover {
+        color: var(--global-link-color);
+        text-decoration: none;
+      }
+    }
+  }
+
+  .project-meta {
+    margin-top: 0;
+  }
+
+  .project-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .project-link {
+    margin: 0;
+    padding: 0.2rem 0.6rem;
+    font-family: var(--mono-font);
+    font-size: 0.75rem;
+    color: var(--global-theme-color);
+    border: 1px solid var(--global-theme-color);
+    border-radius: 2px;
+
+    &:hover {
+      color: var(--global-bg-color);
+      background-color: var(--global-theme-color);
+    }
+  }
+}
+
+// Facts block at the top of each project page
+.project-facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.3rem 1.25rem;
+  margin: 0 0 2rem;
+  padding: 1rem 1.25rem;
+  background: var(--global-card-bg-color);
+  border: 1px solid var(--global-divider-color);
+  border-left: 3px solid var(--global-theme-color);
+
+  dt {
+    font-family: var(--mono-font);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.7rem;
+    color: var(--global-text-color-light);
+    text-transform: uppercase;
+  }
+
+  dd {
+    margin: 0;
+
+    ul {
+      margin: 0;
+      padding-left: 1.1rem;
+    }
+  }
+}
+
+@media (max-width: 575px) {
+  .project-facts {
+    grid-template-columns: 1fr;
+
+    dd {
+      margin-bottom: 0.5rem;
+    }
+  }
+}
+
 // Highlight card on the home page: a flat panel with a second, offset slab beneath it.
 .highlight-card {
   --slab-x: 7px;
@@ -508,4 +666,8 @@ article .social {
 footer.fixed-bottom,
 footer.sticky-bottom {
   font-family: var(--body-font);
+}
+
+footer.sticky-bottom {
+  font-size: 0.8125rem ;
 }

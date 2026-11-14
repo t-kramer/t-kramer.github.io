@@ -1,19 +1,30 @@
 # Courses shown on /teaching/ and (first entries) on the home page. Newest first.
+- title: Python fundamentals for architecture students
+  level: Guest lecture
+  institution: University of California, Berkeley, College of Environmental Design
+  location: Berkeley, CA
+  period: Fall 2025
+  role: Guest lecturer
+  description: >
+    An introduction to Python programming fundamentals for architecture students, covering the basics of Python for
+    data handling and analysis in a design and building science context.
+
 - title: Advanced Building Science
   code: DAN104
   level: Master of Architecture
   institution: Queensland University of Technology (QUT)
   location: Brisbane, Australia
   period: 2021 – 2023
-  role: Lectures & computer labs
+  role: Course co-developer & coordinator, lecturer, lab instructor
   url: https://www.qut.edu.au/study/unit?unitCode=DAN104
   description: >
     Buildings are major energy consumers, and most of that energy is used during operation. This unit helps future
     architects develop the scientific knowledge and practical skills to create sustainable, high-performing buildings.
     Through hands-on activities and simulations, students explore natural ways of controlling indoor conditions for
     maximum comfort and minimal energy use, and learn to evaluate and optimise their designs with building science and
-    simulation tools. I lectured on the physics of high-performance buildings and ran computer labs on parametric
-    environmental modelling for high-performance design.
+    simulation tools. I co-developed and coordinated the course, lectured on building science with a focus on passive
+    design and thermal comfort, and led weekly computer labs on building performance simulation and environmental
+    analysis for high-performance design.
 
 - title: Environmental Principles of Architectural Design
   code: DAB211
@@ -21,9 +32,9 @@
   institution: Queensland University of Technology (QUT)
   location: Brisbane, Australia
   period: 2020 – 2023
-  role: Lectures, computer labs & tutorials
+  role: Lecturer, lab instructor & tutor
   url: https://www.qut.edu.au/study/unit?unitCode=DAB211
   description: >
-    An introduction to building physics for architecture students. I gave lectures introducing building physics, ran
-    computer labs on parametric building performance simulation, and taught tutorials on climate analysis, visual
-    comfort, thermal comfort and energy use.
+    An introduction to building physics for architecture students. I lectured on key building physics principles, was
+    the main instructor and content developer for the computer labs on building performance simulation and
+    environmental analysis, and taught tutorials on climate analysis, visual comfort, thermal comfort and energy use.

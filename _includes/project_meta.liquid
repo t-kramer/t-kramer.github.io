@@ -1,0 +1,11 @@
+{% comment %} One-line project summary: role · period · funder, then the status label. Used on /projects/ and the home page. {% endcomment %}
+{% assign meta = '' | split: '' %}
+{% if include.project.role %}{% assign meta = meta | push: include.project.role %}{% endif %}
+{% if include.project.period %}{% assign meta = meta | push: include.project.period %}{% endif %}
+{% if include.project.funder %}{% assign meta = meta | push: include.project.funder %}{% endif %}
+{% if meta.size > 0 or include.project.status %}
+  <p class="project-meta">
+    {{- meta | join: ' · ' -}}
+    {% if include.project.status %}<span class="tag-labels"><span class="tag-label status-{{ include.project.status }}">{{ include.project.status }}</span></span>{% endif -%}
+  </p>
+{% endif %}
