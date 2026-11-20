@@ -1,7 +1,9 @@
 ---
 title: "Berkeley Decarb Tool"
+img: "assets/img/projects/decarb-tool-logo.png"
+img_style: logo
 description: "An open-source web tool to compare the operational carbon emissions of HVAC configurations and electrification pathways in early-stage design."
-topics: [decarbonization, open-source]
+topics: [decarbonization, tools]
 importance: 1
 featured: true
 role: "Lead Developer"
@@ -13,6 +15,12 @@ links:
   - name: "Online tool (beta)"
     url: https://decarb.cbe.berkeley.edu
 ---
+
+<div class="row justify-content-sm-center">
+  <div class="col-sm-12 mt-3 mt-md-0">
+    {% include figure.liquid path="assets/img/projects/decarb-tool-logo.png" alt="Berkeley Decarb Tool Logo" class="img-fluid project-logo" %}
+  </div>
+</div>
 
 Existing resources for HVAC decarbonization are fragmented and inconsistent, often relying on overly simplified assumptions or proprietary modeling approaches that fail to accurately capture long-term environmental impacts. This project addresses these limitations by establishing a standardized, scientifically grounded methodology and an open-source web tool for early-stage building design.
 

@@ -1,7 +1,7 @@
 ---
 title: "Decoding Delight"
 description: "Methods and open-source tools to design for positive, dynamic thermal experiences, such as sun-warmed nooks or cool window breezes."
-topics: [thermal-comfort, open-source]
+topics: [architecture, thermal-comfort, occupant-wellbeing]
 importance: 4
 role: "Lead Researcher"
 period: "2026 – 2027"

@@ -40,14 +40,19 @@ nav_order: 3
     {% else %}
       {% assign project_url = project.url | relative_url %}
     {% endif %}
-    <section class="project-entry{% if project.img %} has-cover{% endif %}" data-tags="{{ project.status }} {{ project.topics | join: ' ' }}">
+    <section class="project-entry{% if project.img %} has-cover{% if project.img_style == 'logo' %} has-logo{% endif %}{% endif %}" data-tags="{{ project.status }} {{ project.topics | join: ' ' }}">
       <h2 class="category">
         <a href="{{ project_url }}">{{ project.title }}</a>
       </h2>
       <div class="project-entry-body">
         {% if project.img %}
+          {% if project.img_style == 'logo' %}
+            {% assign cover_sizes = '(max-width: 576px) 160px, 30vw' %}
+          {% else %}
+            {% assign cover_sizes = '(max-width: 576px) 95vw, 40vw' %}
+          {% endif %}
           <a href="{{ project_url }}" class="project-cover" tabindex="-1" aria-hidden="true">
-            {% include figure.liquid path=project.img sizes="(max-width: 576px) 95vw, 40vw" alt=project.title %}
+            {% include figure.liquid path=project.img sizes=cover_sizes alt=project.title %}
           </a>
         {% endif %}
         <div class="project-entry-text">

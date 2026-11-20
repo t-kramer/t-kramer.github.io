@@ -1,5 +1,5 @@
 ---
-title: "Building decarbonization site visits"
+title: "Building Decarbonization Site Visits"
 description: "On-site assessments and interviews documenting real-world experience with building decarbonization retrofits across California."
 topics: [decarbonization]
 importance: 6

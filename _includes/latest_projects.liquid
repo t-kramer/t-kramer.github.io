@@ -10,7 +10,12 @@
     <div class="row mb-4">
       <div class="col-sm-3 mt-3 mt-md-0">
         {% if project.img %}
-          {% include figure.liquid path=project.img sizes="200px" alt=project.title class="img-fluid z-depth-1 rounded" %}
+          {% if project.img_style == 'logo' %}
+            {% assign cover_class = 'img-fluid project-logo' %}
+          {% else %}
+            {% assign cover_class = 'img-fluid z-depth-1 rounded' %}
+          {% endif %}
+          {% include figure.liquid path=project.img sizes="200px" alt=project.title class=cover_class %}
         {% endif %}
       </div>
       <div class="col-sm-9 mt-3 mt-md-0">

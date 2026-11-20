@@ -109,6 +109,7 @@ description: One sentence shown in the lists.                       # required
 importance: 1                  # order on /projects/ (lower = higher up); keep numbers unique
 featured: true                 # show on the home page (top 3 by importance)
 img: assets/img/projects/example.png   # cover on /projects/ and the home page; 16:9 works best (optional)
+img_style: logo                # optional: show `img` as a logo (narrow, no frame), e.g. a tool logo
 role: Lead Developer           # one of the four roles below
 period: Since 2026             # free text, e.g. "2025 – 2026"
 status: ongoing                # ongoing | completed: label in the meta line, filter on /projects/
@@ -150,6 +151,9 @@ Longer write-up in Markdown. Images:
   best. Choose something that reads at thumbnail size. Images inside the
   write-up (`figure.liquid` above) are separate: full width, uncropped, with captions. The same file can be both.
   Projects without `img` show text only.
+- For a logo (usually a transparent PNG), add `img_style: logo`: the cover then takes 30% of the entry width
+  instead of 40%, centred vertically, with no frame and its own shape. In the write-up, use `class="img-fluid project-logo"` instead
+  of `class="img-fluid rounded z-depth-1"` in `figure.liquid`: no shadow or rounding, at most 240 px wide, centred.
 - `topics` is a list of slugs from `_data/project_topics.yml` (`slug` in front matter, `name` shown as the
   label). `jekyll build` prints a warning for anything else; add new topics to the yml first. Topics show as
   a small grey line on `/projects/` entries and as labels on the project page, and each used topic gets a link
@@ -228,8 +232,9 @@ These files replace their counterparts in the `al_folio_core` gem:
 
 Site-only files (no gem counterpart): `_layouts/project.liquid`, `_includes/latest_projects.liquid`,
 `_includes/project_meta.liquid`, `_includes/project_topics.liquid`, `_includes/teaching.liquid`,
-`_sass/_custom.scss`, `assets/js/tag-filter.js`, `assets/js/thermal-occupants.js`, `_data/project_roles.yml`,
-`_data/project_topics.yml`, `_plugins/project_role_check.rb`, `_plugins/project_topic_check.rb`.
+`_sass/_custom.scss`, `assets/js/tag-filter.js`, `assets/js/thermal-occupants.js`, `assets/js/zoom-full-res.js`,
+`_data/project_roles.yml`, `_data/project_topics.yml`, `_plugins/project_role_check.rb`,
+`_plugins/project_topic_check.rb`.
 
 After `bundle update`, check whether the upstream versions of the overridden files changed:
 

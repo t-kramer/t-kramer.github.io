@@ -582,6 +582,29 @@ article > h2 {
     }
   }
 
+  // `img_style: logo`: a narrower column (30%), centred vertically beside the text, and the logo as-is, without
+  // frame or fixed shape
+  .has-logo .project-entry-body {
+    grid-template-columns: 3fr 7fr;
+    align-items: center;
+
+    @media (max-width: 576px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .has-logo .project-cover {
+    @media (max-width: 576px) {
+      max-width: 160px;
+    }
+
+    img {
+      aspect-ratio: auto;
+      border: 0;
+      border-radius: 0;
+    }
+  }
+
   .project-topics-line {
     margin: -0.5rem 0 0.75rem;
     font-family: var(--mono-font);
@@ -617,6 +640,16 @@ article > h2 {
       background-color: var(--global-theme-color);
     }
   }
+}
+
+// Logos (tool logos, usually transparent PNGs) in project write-ups and the home page: no shadow, frame or rounding,
+// shown small and centred. Use class="img-fluid project-logo" in figure.liquid.
+img.project-logo {
+  display: block;
+  max-width: 240px;
+  margin: 0 auto;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 // Project pages: facts in a narrow column beside the write-up, kept in view below the fixed navbar

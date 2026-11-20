@@ -1,5 +1,5 @@
 ---
-title: "Mainstreaming personal comfort devices"
+title: "Mainstreaming Personal Comfort Devices"
 description: "Next-generation personal comfort devices and a Personal Control Hub that connects them to building HVAC controls."
 topics: [personal-comfort-systems, thermal-comfort]
 importance: 5
