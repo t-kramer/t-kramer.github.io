@@ -2,18 +2,36 @@
 layout: page
 title: projects
 permalink: /projects/
-description: Research studies, open-source tools and collaborations, most current first. Filter by status below.
+description: Research studies, open-source tools and collaborations, most current first. Filter by status or topic below.
 nav: true
 nav_order: 3
 ---
 
 <!-- One entry per file in _projects/, sorted by `importance`. See README.md → "Projects". -->
-{% comment %} Filter by `status` (ongoing / completed); the active filter is kept in the URL hash, e.g. /projects/#ongoing. {% endcomment %}
+{% comment %}
+  Filter by `status` (ongoing / completed) or by one of the `topics` (_data/project_topics.yml, behind the "filter by
+  topic" toggle); one filter is active at a time and is kept in the URL hash, e.g. /projects/#ongoing or
+  /projects/#thermal-comfort.
+{% endcomment %}
 <div class="tag-filter" role="group" aria-label="Filter projects by status">
   <button type="button" class="tag-filter-button" data-tag="all" aria-pressed="true">all</button>
   <button type="button" class="tag-filter-button" data-tag="ongoing" aria-pressed="false">ongoing</button>
   <button type="button" class="tag-filter-button" data-tag="completed" aria-pressed="false">completed</button>
 </div>
+<details class="topic-filter">
+  <summary>filter by topic</summary>
+  <div class="topic-filter-options" role="group" aria-label="Filter projects by topic">
+  {% for topic in site.data.project_topics %}
+    {% assign topic_used = false %}
+    {% for project in site.projects %}
+      {% if project.topics contains topic.slug %}{% assign topic_used = true %}{% break %}{% endif %}
+    {% endfor %}
+    {% if topic_used %}
+      <button type="button" class="tag-filter-button topic-filter-button" data-tag="{{ topic.slug }}" aria-pressed="false">{{ topic.name }}</button>
+    {% endif %}
+  {% endfor %}
+  </div>
+</details>
 <div class="projects project-list">
   {% assign sorted_projects = site.projects | sort: 'importance' %}
   {% for project in sorted_projects %}
@@ -22,22 +40,39 @@ nav_order: 3
     {% else %}
       {% assign project_url = project.url | relative_url %}
     {% endif %}
-    <section class="project-entry" data-tags="{{ project.status }}">
+    <section class="project-entry{% if project.img %} has-cover{% endif %}" data-tags="{{ project.status }} {{ project.topics | join: ' ' }}">
       <h2 class="category">
         <a href="{{ project_url }}">{{ project.title }}</a>
       </h2>
-      {% include project_meta.liquid project=project %}
-      <p>{{ project.description }}</p>
-      <div class="project-buttons">
-        {% for link in project.links %}
-          <a href="{{ link.url }}" class="btn btn-sm z-depth-0 project-link" role="button">{{ link.name }}</a>
-        {% endfor %}
-        {% unless project.redirect %}
-          <a href="{{ project_url }}" class="btn btn-sm z-depth-0 read-more" role="button">Read more</a>
-        {% endunless %}
+      <div class="project-entry-body">
+        {% if project.img %}
+          <a href="{{ project_url }}" class="project-cover" tabindex="-1" aria-hidden="true">
+            {% include figure.liquid path=project.img sizes="(max-width: 576px) 95vw, 40vw" alt=project.title %}
+          </a>
+        {% endif %}
+        <div class="project-entry-text">
+          {% include project_meta.liquid project=project %}
+          <p>{{ project.description }}</p>
+          {% if project.topics %}
+            <p class="project-topics-line">
+              {%- for slug in project.topics -%}
+                {% assign topic = site.data.project_topics | where: 'slug', slug | first %}
+                <a href="#{{ slug }}">{{ topic.name | default: slug }}</a>{% unless forloop.last %}, {% endunless %}
+              {%- endfor -%}
+            </p>
+          {% endif %}
+          <div class="project-buttons">
+            {% for link in project.links %}
+              <a href="{{ link.url }}" class="btn btn-sm z-depth-0 project-link" role="button">{{ link.name }}</a>
+            {% endfor %}
+            {% unless project.redirect %}
+              <a href="{{ project_url }}" class="btn btn-sm z-depth-0 read-more" role="button">Read more</a>
+            {% endunless %}
+          </div>
+        </div>
       </div>
     </section>
   {% endfor %}
-  <p class="tag-filter-empty" hidden>No projects with this status yet.</p>
+  <p class="tag-filter-empty" hidden>No projects match this filter.</p>
 </div>
 <script defer src="{{ '/assets/js/tag-filter.js' | relative_url | bust_file_cache }}"></script>

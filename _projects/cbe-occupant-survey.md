@@ -1,6 +1,7 @@
 ---
 title: "CBE Occupant Survey Program"
 description: "The CBE Occupant Survey is ten-minute web-based survey focusing on occupant satisfaction with several aspects buildings and has been deployed in more than 1,000 buildings with over 100,000 responses."
+topics: [occupant-surveys]
 importance: 11
 role: "Collaborator"
 period: "Since 2024"

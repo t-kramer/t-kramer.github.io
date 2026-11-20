@@ -1,0 +1,12 @@
+{% comment %}
+  Topic labels for a project, each linking to /projects/#slug (the filtered list). Names come from
+  _data/project_topics.yml; an unknown slug is shown as-is. Used on /projects/ and the project page.
+{% endcomment %}
+{% if include.topics %}
+  <span class="tag-labels project-topics">
+    {%- for slug in include.topics -%}
+      {% assign topic = site.data.project_topics | where: 'slug', slug | first %}
+      <a href="{{ '/projects/' | relative_url }}#{{ slug }}" class="tag-label topic">{{ topic.name | default: slug }}</a>
+    {%- endfor -%}
+  </span>
+{% endif %}

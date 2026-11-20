@@ -1,6 +1,7 @@
 ---
 title: "Staff IEQ Satisfaction in K-12 Schools"
 description: "We analyzed 4,479 occupant survey responses from 128 US K-12 schools to assess staff satisfaction with indoor environmental quality at their workplace."
+topics: [occupant-surveys]
 importance: 12
 role: "Collaborator"
 period: "2025 – 2026"

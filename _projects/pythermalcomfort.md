@@ -1,6 +1,7 @@
 ---
 title: "pythermalcomfort"
 description: "An open-source Python package for thermal comfort, heat stress and thermophysiological models; I initiated and co-developed its plotting features."
+topics: [thermal-comfort, open-source, data-visualization]
 importance: 9
 role: "Contributor"
 period: "2026"

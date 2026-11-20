@@ -1,6 +1,7 @@
 ---
 title: "Building decarbonization site visits"
 description: "On-site assessments and interviews documenting real-world experience with building decarbonization retrofits across California."
+topics: [decarbonization]
 importance: 6
 role: "Collaborator"
 period: "2026 – 2027"

@@ -1,6 +1,7 @@
 ---
 title: "IEA EBC Annex 87"
 description: "International collaboration on design criteria and operation guidelines for personalised environmental control systems (PECS)."
+topics: [personal-comfort-systems, thermal-comfort]
 importance: 15
 role: "Collaborator"
 period: "Since 2022"

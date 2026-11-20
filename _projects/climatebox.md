@@ -1,7 +1,8 @@
 ---
 title: climateBOX
 description: We developed an open-source, low-cost unit for personal thermal comfort monitoring.
-img: assets/img/projects/climateBOXsection.png
+topics: [thermal-comfort, open-source]
+img: assets/img/projects/dissertation-1.png
 importance: 17
 featured: true
 role: "Lead Developer"

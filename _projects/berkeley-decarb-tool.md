@@ -1,6 +1,7 @@
 ---
 title: "Berkeley Decarb Tool"
 description: "An open-source web tool to compare the operational carbon emissions of HVAC configurations and electrification pathways in early-stage design."
+topics: [decarbonization, open-source]
 importance: 1
 featured: true
 role: "Lead Developer"

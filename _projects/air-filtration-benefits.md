@@ -1,6 +1,7 @@
 ---
 title: "Benefits of Air Filtration"
 description: "Updating the California Air Resources Board's methodology and calculator for quantifying the benefits of air filtration."
+topics: [indoor-air-quality]
 importance: 7
 role: "Collaborator"
 period: "Since 2026"

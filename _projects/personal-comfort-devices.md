@@ -1,6 +1,7 @@
 ---
 title: "Mainstreaming personal comfort devices"
 description: "Next-generation personal comfort devices and a Personal Control Hub that connects them to building HVAC controls."
+topics: [personal-comfort-systems, thermal-comfort]
 importance: 5
 role: "Collaborator"
 period: "Since 2024"

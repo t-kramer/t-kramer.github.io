@@ -1,12 +1,12 @@
 ---
-title: "Indoor temperature and cognitive performance"
+title: "Indoor Temperature and Cognitive Performance"
 description: "A chamber study with 75 participants at 21–27 °C: temperature did not significantly affect office work performance in a temperate climate."
+topics: [thermal-comfort, occupant-wellbeing]
 importance: 3
 role: "Lead Researcher"
-period: "2025"
-status: completed
+period: "Since 2025"
+status: ongoing
 collaborators: "Stefano Schiavon (Center for the Built Environment, UC Berkeley)"
-funder: "Sanken (research gift), CEDR internal funding"
 contributions:
   - "Planned and ran the human-subject experiment in a controlled environmental chamber"
   - "Data analysis"

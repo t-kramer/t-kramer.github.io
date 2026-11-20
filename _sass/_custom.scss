@@ -294,6 +294,86 @@ article > h2 {
   border-color: var(--global-link-color);
 }
 
+// Project topics (_data/project_topics.yml): muted labels that link to the filtered /projects/ list
+.tag-label.topic {
+  color: var(--global-text-color-light);
+  border-color: var(--global-divider-color);
+
+  &:hover {
+    color: var(--global-theme-color);
+    border-color: var(--global-theme-color);
+    text-decoration: none;
+  }
+}
+
+.project-topics {
+  margin-left: 0;
+}
+
+// Topic filter on /projects/: a "filter by topic" toggle under the status buttons that opens a quiet line of
+// text links (same JS as the status buttons, secondary look)
+.topic-filter {
+  margin: -0.75rem 0 1.75rem;
+  font-family: var(--mono-font);
+  font-size: 0.75rem;
+  color: var(--global-text-color-light);
+
+  summary {
+    display: inline-block;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      content: " ▾";
+    }
+
+    &:hover {
+      color: var(--global-theme-color);
+    }
+  }
+
+  &[open] summary::after {
+    content: " ▴";
+  }
+}
+
+.topic-filter-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  margin-top: 0.4rem;
+}
+
+.tag-filter-button.topic-filter-button {
+  padding: 0;
+  color: var(--global-text-color-light);
+  border: 0;
+  border-radius: 0;
+
+  & + &::before {
+    content: "·";
+    display: inline-block;
+    padding: 0 0.45rem;
+    color: var(--global-text-color-light);
+    text-decoration: none;
+  }
+
+  &:hover,
+  &[aria-pressed="true"] {
+    color: var(--global-theme-color);
+    background: transparent;
+  }
+
+  &[aria-pressed="true"] {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
 [data-tags][hidden] {
   display: none;
 }
@@ -474,6 +554,49 @@ article > h2 {
     margin-top: 0;
   }
 
+  // Cover thumbnail (front matter `img`) beside the text in a 16:9 frame; images that don't match keep their full
+  // shape with empty space at the edges (never cropped). Stacks above the text on phones
+  .has-cover .project-entry-body {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 1.25rem;
+    align-items: start;
+
+    @media (max-width: 576px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .project-cover {
+    display: block;
+
+    figure {
+      margin: 0;
+    }
+
+    img {
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      border: 1px solid var(--global-divider-color);
+      border-radius: 6px;
+    }
+  }
+
+  .project-topics-line {
+    margin: -0.5rem 0 0.75rem;
+    font-family: var(--mono-font);
+    font-size: 0.7rem;
+    color: var(--global-text-color-light);
+
+    a {
+      color: inherit;
+
+      &:hover {
+        color: var(--global-theme-color);
+      }
+    }
+  }
+
   .project-buttons {
     display: flex;
     flex-wrap: wrap;
@@ -496,24 +619,34 @@ article > h2 {
   }
 }
 
-// Facts block at the top of each project page
-.project-facts {
+// Project pages: facts in a narrow column beside the write-up, kept in view below the fixed navbar
+.project-layout {
   display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 0.3rem 1.25rem;
-  margin: 0 0 2rem;
-  padding: 1rem 1.25rem;
-  background: var(--global-card-bg-color);
-  border: 1px solid var(--global-divider-color);
-  border-left: 3px solid var(--global-theme-color);
+  grid-template-columns: 10.5rem minmax(0, 1fr);
+  gap: 0 2.5rem;
+  align-items: start;
+}
+
+.project-facts {
+  position: sticky;
+  top: calc(57px + 1.5rem);
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+
+  > div {
+    padding-top: 0.45rem;
+    border-top: 1px solid var(--global-divider-color);
+  }
 
   dt {
+    margin-bottom: 0.15rem;
     font-family: var(--mono-font);
-    font-size: 0.75rem;
-    font-weight: 500;
-    line-height: 1.7rem;
-    color: var(--global-text-color-light);
-    text-transform: uppercase;
+    font-size: 0.68rem;
+    font-weight: 400;
+    color: var(--site-camel);
   }
 
   dd {
@@ -521,17 +654,34 @@ article > h2 {
 
     ul {
       margin: 0;
-      padding-left: 1.1rem;
+      padding-left: 0.95rem;
     }
+
+    li + li {
+      margin-top: 0.25rem;
+    }
+  }
+
+  .project-facts-links {
+    display: grid;
+    gap: 0.15rem;
   }
 }
 
-@media (max-width: 575px) {
-  .project-facts {
+// Phones and small tablets: facts fold into a two-column grid above the write-up
+@media (max-width: 767.98px) {
+  .project-layout {
     grid-template-columns: 1fr;
+  }
 
-    dd {
-      margin-bottom: 0.5rem;
+  .project-facts {
+    position: static;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.7rem 1.25rem;
+    margin-bottom: 2rem;
+
+    > .wide {
+      grid-column: 1 / -1;
     }
   }
 }

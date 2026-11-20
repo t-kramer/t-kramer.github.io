@@ -1,6 +1,7 @@
 ---
 title: "CBE online tools"
 description: "Free web tools, including the CBE Thermal Comfort Tool and the CBE Clima Tool, used by over 200,000 people a year to apply building science research and standards like ASHRAE 55."
+topics: [thermal-comfort, data-visualization, open-source]
 importance: 8
 featured: true
 img: "assets/img/projects/clima-1.png"

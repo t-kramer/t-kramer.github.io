@@ -1,0 +1,24 @@
+# Allowed values for `topics:` in _projects/*.md (see README.md → "Projects").
+# `slug` goes in the front matter and the /projects/#slug filter link; `name` is the label shown.
+# Order here = order of the topic filter buttons. A build warning is printed for any other value
+# (_plugins/project_topic_check.rb).
+- slug: thermal-comfort
+  name: thermal comfort
+- slug: indoor-air-quality
+  name: indoor air quality
+- slug: sleep
+  name: sleep
+- slug: personal-comfort-systems
+  name: personal comfort systems
+- slug: decarbonization
+  name: decarbonization
+- slug: occupant-surveys
+  name: occupant surveys
+- slug: tools
+  name: tools
+- slug: data-visualization
+  name: data visualization
+- slug: architecture
+  name: architecture
+- slug: occupant-wellbeing
+  name: occupant wellbeing

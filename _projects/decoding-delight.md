@@ -1,8 +1,9 @@
 ---
 title: "Decoding Delight"
 description: "Methods and open-source tools to design for positive, dynamic thermal experiences, such as sun-warmed nooks or cool window breezes."
+topics: [thermal-comfort, open-source]
 importance: 4
-role: "Collaborator"
+role: "Lead Researcher"
 period: "2026 – 2027"
 status: ongoing
 collaborators: "Gail Brager (PI), Center for the Built Environment, UC Berkeley"

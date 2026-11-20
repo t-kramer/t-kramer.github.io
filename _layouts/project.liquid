@@ -2,50 +2,76 @@
 layout: page
 ---
 {% comment %}
-  Project page: a short facts block from the front matter (role, period, status, collaborators, funding,
-  contributions, links), then the write-up. Field reference: README.md → "Projects".
+  Project page: the facts from the front matter (role, period, status, topics, funding, collaborators,
+  contributions, links) in a narrow column beside the write-up; on phones they fold into a grid above it.
+  Field reference: README.md → "Projects".
 {% endcomment %}
-{% if page.role or page.period or page.status or page.collaborators or page.funder or page.links %}
-  <dl class="project-facts">
-    {% if page.role %}
-      <dt>Role</dt>
-      <dd>{{ page.role }}</dd>
-    {% endif %}
-    {% if page.period %}
-      <dt>Period</dt>
-      <dd>{{ page.period }}</dd>
-    {% endif %}
-    {% if page.status %}
-      <dt>Status</dt>
-      <dd><span class="tag-label status-{{ page.status }}">{{ page.status }}</span></dd>
-    {% endif %}
-    {% if page.collaborators %}
-      <dt>Collaborators</dt>
-      <dd>{{ page.collaborators }}</dd>
-    {% endif %}
-    {% if page.funder %}
-      <dt>Funding</dt>
-      <dd>{{ page.funder }}</dd>
-    {% endif %}
-    {% if page.contributions %}
-      <dt>My contributions</dt>
-      <dd>
-        <ul>
-          {% for item in page.contributions %}
-            <li>{{ item }}</li>
-          {% endfor %}
-        </ul>
-      </dd>
-    {% endif %}
-    {% if page.links %}
-      <dt>Links</dt>
-      <dd>
-        {% for link in page.links %}
-          <a href="{{ link.url }}">{{ link.name }}</a>{% unless forloop.last %} · {% endunless %}
-        {% endfor %}
-      </dd>
-    {% endif %}
-  </dl>
+{% if page.role or page.period or page.status or page.topics or page.funder or page.collaborators or page.contributions or page.links %}
+  <div class="project-layout">
+    <dl class="project-facts">
+      {% if page.role %}
+        <div>
+          <dt>Role</dt>
+          <dd>{{ page.role }}</dd>
+        </div>
+      {% endif %}
+      {% if page.period %}
+        <div>
+          <dt>Period</dt>
+          <dd>{{ page.period }}</dd>
+        </div>
+      {% endif %}
+      {% if page.status %}
+        <div>
+          <dt>Status</dt>
+          <dd><span class="tag-label status-{{ page.status }}">{{ page.status }}</span></dd>
+        </div>
+      {% endif %}
+      {% if page.topics %}
+        <div>
+          <dt>Topics</dt>
+          <dd>{% include project_topics.liquid topics=page.topics %}</dd>
+        </div>
+      {% endif %}
+      {% if page.funder %}
+        <div>
+          <dt>Funding</dt>
+          <dd>{{ page.funder }}</dd>
+        </div>
+      {% endif %}
+      {% if page.collaborators %}
+        <div class="wide">
+          <dt>Collaborators</dt>
+          <dd>{{ page.collaborators }}</dd>
+        </div>
+      {% endif %}
+      {% if page.contributions %}
+        <div class="wide">
+          <dt>My contributions</dt>
+          <dd>
+            <ul>
+              {% for item in page.contributions %}
+                <li>{{ item }}</li>
+              {% endfor %}
+            </ul>
+          </dd>
+        </div>
+      {% endif %}
+      {% if page.links %}
+        <div>
+          <dt>Links</dt>
+          <dd class="project-facts-links">
+            {% for link in page.links %}
+              <a href="{{ link.url }}">{{ link.name }}</a>
+            {% endfor %}
+          </dd>
+        </div>
+      {% endif %}
+    </dl>
+    <div class="project-body">
+      {{ content }}
+    </div>
+  </div>
+{% else %}
+  {{ content }}
 {% endif %}
-
-{{ content }}

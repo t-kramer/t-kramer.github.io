@@ -1,6 +1,7 @@
 ---
 title: "Pilot Study: Effect of IEQ on Sleep"
 description: "We conducted a pilot field study on bedroom conditions, sleep quality and the use of heating pads in winter, using wearables and the Cozie smartwatch app."
+topics: [sleep, personal-comfort-systems]
 importance: 13
 role: "Lead Researcher"
 period: "2025 – 2026"

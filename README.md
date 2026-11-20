@@ -100,7 +100,7 @@ within a year, so put new entries at the top.
 ### Projects
 
 One Markdown file per project in `_projects/`. The front matter drives the list on `/projects/`, the project
-page's facts block (layout `_layouts/project.liquid`, applied automatically) and the home page:
+page's facts column (layout `_layouts/project.liquid`, applied automatically) and the home page:
 
 ```yaml
 ---
@@ -108,10 +108,11 @@ title: Berkeley Decarb Tool
 description: One sentence shown in the lists.                       # required
 importance: 1                  # order on /projects/ (lower = higher up); keep numbers unique
 featured: true                 # show on the home page (top 3 by importance)
-img: assets/img/projects/example.png   # thumbnail on the home page (optional)
+img: assets/img/projects/example.png   # cover on /projects/ and the home page; 16:9 works best (optional)
 role: Lead Developer           # one of the four roles below
 period: Since 2026             # free text, e.g. "2025 – 2026"
 status: ongoing                # ongoing | completed: label in the meta line, filter on /projects/
+topics: [thermal-comfort, open-source]  # slugs from _data/project_topics.yml: labels + filter
 collaborators: Paul Raftery (PI), Center for the Built Environment, UC Berkeley
 funder: CALNext                # funder name only; no amounts
 contributions:                 # bullet list on the project page
@@ -144,6 +145,16 @@ Longer write-up in Markdown. Images:
 - `status` is `ongoing` or `completed`. It shows as a small label after the meta line and on the project page,
   and drives the filter buttons on `/projects/` (`/projects/#ongoing` links to the filtered list). Remember to
   switch it to `completed` when a project wraps up.
+- `img` is the project's cover: one image, shown in a 16:9 frame at 40% of the entry width on `/projects/` and as the
+  home-page thumbnail. It is never cropped: other shapes get empty space at the edges, so 16:9 fills the frame
+  best. Choose something that reads at thumbnail size. Images inside the
+  write-up (`figure.liquid` above) are separate: full width, uncropped, with captions. The same file can be both.
+  Projects without `img` show text only.
+- `topics` is a list of slugs from `_data/project_topics.yml` (`slug` in front matter, `name` shown as the
+  label). `jekyll build` prints a warning for anything else; add new topics to the yml first. Topics show as
+  a small grey line on `/projects/` entries and as labels on the project page, and each used topic gets a link
+  under the "filter by topic" toggle below the status buttons (`/projects/#thermal-comfort` links to the filtered
+  list). Order follows the yml.
 - When a project produces a paper, also add it to `papers.bib` and link it under `links:`.
 
 ### Teaching
@@ -216,9 +227,9 @@ These files replace their counterparts in the `al_folio_core` gem:
 | `_includes/news.liquid`           | month + year dates, tag labels, tag filter on `/news/`           |
 
 Site-only files (no gem counterpart): `_layouts/project.liquid`, `_includes/latest_projects.liquid`,
-`_includes/project_meta.liquid`, `_includes/teaching.liquid`, `_sass/_custom.scss`,
-`assets/js/tag-filter.js`, `assets/js/thermal-occupants.js`, `_data/project_roles.yml`,
-`_plugins/project_role_check.rb`.
+`_includes/project_meta.liquid`, `_includes/project_topics.liquid`, `_includes/teaching.liquid`,
+`_sass/_custom.scss`, `assets/js/tag-filter.js`, `assets/js/thermal-occupants.js`, `_data/project_roles.yml`,
+`_data/project_topics.yml`, `_plugins/project_role_check.rb`, `_plugins/project_topic_check.rb`.
 
 After `bundle update`, check whether the upstream versions of the overridden files changed:
 

@@ -1,6 +1,7 @@
 ---
-title: "Window downdraft and ankle draft"
+title: "Updating the ASHRAE-55 Ankle Draft Model"
 description: "A laboratory study with 51 participants showing that the ASHRAE 55 ankle draft model overpredicts dissatisfaction when ankles are covered, and a new covered-ankle risk model."
+topics: [thermal-comfort]
 importance: 2
 role: "Lead Researcher"
 period: "2025 – 2026"
