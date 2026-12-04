@@ -3,6 +3,7 @@ title: "CBE Chart Library"
 description: "We are curating a gallery of publication-ready data visualizations and code templates for building science and indoor environmental quality research."
 topics: [data-visualization, tools]
 importance: 10
+img: "assets/img/projects/chart-library.png"
 role: "Lead Developer"
 period: "Since 2025"
 status: ongoing

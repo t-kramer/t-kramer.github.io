@@ -3,6 +3,7 @@ title: "Personal Thermal Comfort in Dynamic Indoor Environments"
 description: "For my PhD research I explored how low-cost sensing, field data and simulation can account for individual differences in thermal comfort in building design."
 topics: [thermal-comfort]
 importance: 16
+img: "assets/img/projects/phd-cover-image.png"
 role: "Lead Researcher"
 period: "2019 – 2024"
 status: completed

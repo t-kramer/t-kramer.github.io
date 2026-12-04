@@ -3,6 +3,7 @@ title: "Driving Action on Indoor Air Monitoring in Commercial Buildings"
 description: "We interviewed experts on the promise and challenges of low-cost sensors for monitoring indoor air quality in commercial buildings as part of an effort led by the US Green Building Council."
 topics: [indoor-air-quality]
 importance: 14
+img: "assets/img/projects/low-cost-iaq-monitoring.png"
 role: "Collaborator"
 period: "2025"
 status: completed
