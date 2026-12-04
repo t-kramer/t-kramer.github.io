@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Exports a Jupyter notebook to a self-contained HTML page for a course page (`materials` of type `notebook` with a
+# `file`, see README.md → "Teaching"). Images are embedded and all scripts removed, so the page loads nothing from
+# other sites and needs no Jupyter at build time. Re-run it whenever the notebook changes.
+#
+#   bin/export-notebook ../some-repo/notebook.ipynb assets/jupyter/notebook.html
+set -euo pipefail
+
+if [ $# -ne 2 ]; then
+  echo "usage: bin/export-notebook <notebook.ipynb> <output.html>" >&2
+  exit 1
+fi
+
+notebook=$1
+output=$2
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+jupyter-nbconvert --to html --embed-images --output-dir "$tmp" --output page "$notebook"
+
+python3 - "$tmp/page.html" "$output" <<'EOF'
+import re
+import sys
+
+html = open(sys.argv[1], encoding="utf-8").read()
+# Scripts only serve widgets and MathJax (loaded from CDNs); static outputs don't need them
+html = re.sub(r"<script\b[^>]*>.*?</script>\s*", "", html, flags=re.S)
+html = html.replace("<!-- Load mathjax -->", "").replace("<!-- MathJax configuration -->", "")
+# Shown inside a frame on the course page: open links in a new tab instead of inside the frame
+html = html.replace("<head>", '<head>\n<base target="_blank">', 1)
+open(sys.argv[2], "w", encoding="utf-8").write(html)
+EOF
+
+echo "Wrote $output ($(du -h "$output" | cut -f1))"

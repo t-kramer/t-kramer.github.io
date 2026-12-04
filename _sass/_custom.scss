@@ -272,7 +272,8 @@ article > h2 {
   margin-bottom: 1.5rem;
 }
 
-.tag-filter-button {
+.tag-filter-button,
+.slide-viewer-button {
   padding: 0.2rem 0.6rem;
   font-family: var(--mono-font);
   font-size: 0.75rem;
@@ -619,7 +620,11 @@ article > h2 {
       }
     }
   }
+}
 
+// Outlined link buttons: project links on /projects/ and the links on course pages
+.project-list,
+.course-materials {
   .project-buttons {
     display: flex;
     flex-wrap: wrap;
@@ -775,6 +780,183 @@ img.project-logo {
 // Teaching
 .teaching h5 {
   font-weight: 600;
+}
+
+.teaching .read-more {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  font-family: var(--mono-font);
+  font-size: 0.75rem;
+  color: var(--global-bg-color);
+  background-color: var(--global-theme-color);
+  border-radius: 2px;
+
+  &:hover {
+    color: var(--global-bg-color);
+    background-color: var(--global-link-color);
+    text-decoration: none;
+  }
+}
+
+.teaching-materials-line {
+  margin-bottom: 0.5rem;
+  font-family: var(--mono-font);
+  font-size: 0.7rem;
+  color: var(--global-text-color-light);
+}
+
+// Course pages: materials below the write-up
+.course-materials {
+  margin-top: 2.5rem;
+
+  h3 {
+    margin: 1.75rem 0 0.75rem;
+    font-size: 1.05rem;
+  }
+}
+
+.course-files {
+  padding-left: 1.1rem;
+
+  li + li {
+    margin-top: 0.35rem;
+  }
+
+  .course-file-download {
+    margin-left: 0.4rem;
+    font-family: var(--mono-font);
+    font-size: 0.7rem;
+  }
+
+  .course-file-description {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--global-text-color-light);
+  }
+}
+
+// Jupyter notebook exported to HTML: a scrollable preview in the same frame as the slide viewer. The exported page is
+// always light, so it keeps a white background in dark mode.
+.course-notebook {
+  display: block;
+  width: 100%;
+  height: 34rem;
+  background: #fff;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 6px;
+}
+
+// Slide viewer (_includes/slide_viewer.liquid): deck buttons, the slide, then the controls, in a 6px-rounded frame like
+// the project covers. The stage takes the slide's shape once the PDF is open (16:9 until then).
+.slide-viewer {
+  margin: 0 0 2rem;
+  overflow: hidden;
+  background: var(--global-card-bg-color);
+  border: 1px solid var(--global-divider-color);
+  border-radius: 6px;
+}
+
+.slide-viewer-decks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.6rem;
+  border-bottom: 1px solid var(--global-divider-color);
+}
+
+.slide-viewer-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--global-link-color);
+    outline-offset: -2px;
+  }
+}
+
+.slide-viewer-canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+}
+
+.slide-viewer-status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 1rem;
+  font-family: var(--mono-font);
+  font-size: 0.75rem;
+  text-align: center;
+  color: var(--global-text-color-light);
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.slide-viewer-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.6rem;
+  font-family: var(--mono-font);
+  font-size: 0.75rem;
+  border-top: 1px solid var(--global-divider-color);
+
+  .slide-viewer-button {
+    padding: 0.1rem 0.55rem;
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: default;
+      color: var(--global-theme-color);
+      background: transparent;
+    }
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  a.slide-viewer-button:hover {
+    text-decoration: none;
+  }
+}
+
+.slide-viewer-count {
+  min-width: 4.5em;
+  text-align: center;
+}
+
+.slide-viewer-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--global-text-color-light);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.slide-viewer:fullscreen {
+  display: flex;
+  flex-direction: column;
+  border: 0;
+  border-radius: 0;
+
+  .slide-viewer-stage {
+    flex: 1;
+    min-height: 0;
+    aspect-ratio: auto !important; // the script sets the slide's shape inline; full screen fills the screen instead
+  }
 }
 
 hr {

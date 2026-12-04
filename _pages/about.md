@@ -26,7 +26,7 @@ latest_projects:
   limit: 3
 
 teaching:
-  enabled: true # includes a short teaching section from `_data/teaching.yml`
+  enabled: true # includes a short teaching section from `_teachings/` (lowest `importance` first)
   limit: 2
 ---
 

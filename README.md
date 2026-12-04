@@ -28,7 +28,7 @@ bundle exec jekyll serve --livereload   # http://localhost:4000, rebuilds and re
 | Publications                        | `_bibliography/papers.bib`                                                                |
 | Venue badges (B&E, E&B, …)          | `_data/venues.yml`                                                                        |
 | Projects                            | `_projects/*.md` (list page: `_pages/projects.html`)                                      |
-| Teaching                            | `_data/teaching.yml`                                                                      |
+| Teaching                            | `_teachings/*.md`, PDFs in `assets/pdf/teaching/`                                         |
 | Social icons                        | `_data/socials.yml`                                                                       |
 | Name, site description, fonts URL   | `_config.yml`                                                                             |
 | Colours, fonts, spacing             | `_sass/_custom.scss` (variables at the top)                                               |
@@ -163,21 +163,70 @@ Longer write-up in Markdown. Images:
 
 ### Teaching
 
-Add an entry at the **top** of `_data/teaching.yml` (newest first). The first two appear on the home page
-(`teaching.limit` in `_pages/about.md`), all of them on `/teaching/`.
+One Markdown file per course in `_teachings/`, which becomes its own page at `/teaching/<file-name>/` (layout
+`_layouts/teaching.liquid`, applied automatically). `/teaching/` lists all courses by `importance`; the first two
+appear on the home page (`teaching.limit` in `_pages/about.md`).
 
 ```yaml
-- title: Advanced Building Science
-  code: DAN104                         # optional
-  level: Master of Architecture        # optional
-  institution: Queensland University of Technology (QUT)
-  location: Brisbane, Australia
-  period: 2021 – 2023
-  role: Lecturer
-  url: https://...                     # optional: course page, makes the title a link
-  description: >
-    A few sentences about the course and your role.
+---
+title: Advanced Building Science
+description: >                         # short text for the lists (required)
+  A few sentences about the course and your role.
+importance: 2                          # order in the lists (lower = higher up); newest course first
+code: DAN104                           # optional
+level: Master of Architecture          # optional
+institution: Queensland University of Technology (QUT)
+location: Brisbane, Australia
+period: 2021 – 2023
+role: Lecturer
+course_url: https://...                # optional: official course page, shown as "Course page" (not `url`, see below)
+materials:                             # optional: shown under "Materials" on the course page
+  - name: Week 3 – Passive design
+    type: slides                       # PDF in the slide viewer
+    file: assets/pdf/teaching/dan104/week-03-passive-design.pdf
+  - name: Lab 2 – Energy simulation
+    type: handout                      # PDF link with a download link next to it
+    file: assets/pdf/teaching/dan104/lab-02.pdf
+    description: Optional line under the link.
+  - name: Workshop notebook
+    type: notebook                     # Jupyter notebook exported to HTML: scrollable preview with outputs
+    file: assets/jupyter/workshop.html
+    source: https://github.com/.../workshop.ipynb   # optional: "source (.ipynb)" link
+  - name: Python basics
+    type: notebook                     # or a marimo notebook: embedded and runnable in the browser
+    url: https://marimo.app/l/abc123
+  - name: Lecture recording
+    type: link                         # button
+    url: https://...
+---
+
+Longer write-up in Markdown (what the course covers, how it was taught, your role).
 ```
+
+- The facts column (role, period, level, code, institution, course page) works like on project pages.
+- **Use `course_url`, not `url`**, for the official course page: `url` is the page's own address in Jekyll, and a
+  `url:` in the front matter is silently ignored.
+- Put PDFs in `assets/pdf/teaching/<course>/`. Keep them small: compress big decks before committing (e.g.
+  "Reduce File Size" in Preview, or `gs -sDEVICE=pdfwrite -dPDFSETTINGS=/ebook -o out.pdf in.pdf`); GitHub rejects
+  files over 100 MB and large files make the page slow. Check that you may share the material publicly (slides
+  owned by a university, third-party images).
+- **Slides** open in a click-through viewer (one slide at a time; ←/→ keys, swipe, or click the slide; full
+  screen; "PDF ↓" downloads). With several decks, buttons above the viewer switch between them. The viewer loads
+  only when scrolled to, and the address keeps the deck and slide, so a link like
+  `/teaching/advanced-building-science/#slides-week-3-passive-design/12` opens slide 12 of that deck. Slides must
+  be PDFs in the repo (`file`), not links to other sites. The viewer also works on its own in any page or post:
+  `{% include slide_viewer.liquid file="assets/pdf/teaching/dan104/week-03.pdf" title="Week 3" %}`.
+- **Jupyter notebooks** are shown read-only, with their saved outputs (run all cells and save before exporting).
+  Export with `bin/export-notebook path/to/notebook.ipynb assets/jupyter/<name>.html` (needs `jupyter-nbconvert`)
+  and use that path as `file`; link the original `.ipynb` (e.g. on GitHub) as `source`. Re-run the export when the
+  notebook changes. The export embeds images and drops all scripts, so it loads nothing from other sites.
+  Don't put `.ipynb` files in the site itself: the jekyll-jupyter-notebook plugin would then convert them at build
+  time, which needs the `jupyter` command (missing on this Mac, so local builds would fail).
+- **marimo notebooks** use the al_marimo plugin: publish the notebook on [marimo.app](https://marimo.app) (or export
+  it with `marimo export html-wasm`) and use that link as `url`. The page switches marimo on by itself.
+- `jekyll build` prints a warning for an unknown `type`, a missing `file`/`url`, or a `file` that doesn't exist
+  (`_plugins/teaching_check.rb`).
+- PDF.js (the library behind the viewer) is vendored in `assets/js/pdfjs/`; see `VERSION.md` there to update it.
 
 ### Highlight card (home page)
 
@@ -194,7 +243,7 @@ Front matter of `_pages/about.md`:
 | `announcements.enabled` / `.limit`     | news section and number of items                      |
 | `selected_papers`                      | publications with `selected = {true}`                 |
 | `latest_projects.enabled` / `.limit`   | projects with `featured: true`                        |
-| `teaching.enabled` / `.limit`          | first entries of `_data/teaching.yml`                 |
+| `teaching.enabled` / `.limit`          | courses with the lowest `importance` in `_teachings/` |
 | `social`                               | icons at the bottom                                   |
 | `occupants`                            | pixel occupants in the margins (currently `false`)    |
 | `subtitle`                             | the line under your name                              |

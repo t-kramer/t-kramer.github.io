@@ -197,6 +197,7 @@ collections:
     output: true
   teachings:
     output: true
+    permalink: /teaching/:name/
 
 # -----------------------------------------------------------------------------
 # Jekyll settings
@@ -302,6 +303,10 @@ defaults:
       type: projects
     values:
       layout: project
+  - scope:
+      type: teachings
+    values:
+      layout: teaching
 
 sass:
   style: compressed

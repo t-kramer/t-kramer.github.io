@@ -1,0 +1,118 @@
+---
+layout: page
+---
+{% comment %}
+  Course page (_teachings/): the facts from the front matter in a narrow column beside the write-up, as on project
+  pages, then the `materials`: slides in the slide viewer, handouts as PDF links, notebooks embedded (Jupyter exported
+  to HTML, or marimo), and other links as buttons. Field reference: README.md → "Teaching".
+{% endcomment %}
+{% assign slides = page.materials | where: 'type', 'slides' %}
+{% assign handouts = page.materials | where: 'type', 'handout' %}
+{% assign notebooks = page.materials | where: 'type', 'notebook' %}
+{% assign links = page.materials | where: 'type', 'link' %}
+<div class="project-layout">
+  <dl class="project-facts">
+    {% if page.role %}
+      <div>
+        <dt>Role</dt>
+        <dd>{{ page.role }}</dd>
+      </div>
+    {% endif %}
+    {% if page.period %}
+      <div>
+        <dt>Period</dt>
+        <dd>{{ page.period }}</dd>
+      </div>
+    {% endif %}
+    {% if page.level %}
+      <div>
+        <dt>Level</dt>
+        <dd>{{ page.level }}</dd>
+      </div>
+    {% endif %}
+    {% if page.code %}
+      <div>
+        <dt>Course code</dt>
+        <dd>{{ page.code }}</dd>
+      </div>
+    {% endif %}
+    {% if page.institution %}
+      <div class="wide">
+        <dt>Institution</dt>
+        <dd>
+          {{ page.institution -}}
+          {%- if page.location %}, {{ page.location }}{% endif %}
+        </dd>
+      </div>
+    {% endif %}
+    {% if page.course_url %}
+      <div>
+        <dt>Links</dt>
+        <dd class="project-facts-links">
+          <a href="{{ page.course_url }}">Course page</a>
+        </dd>
+      </div>
+    {% endif %}
+  </dl>
+  <div class="project-body">
+    {{ content }}
+
+    {% if page.materials %}
+      <section class="course-materials">
+        <h2>Materials</h2>
+
+        {% if slides.size > 0 %}
+          <h3>Slides</h3>
+          {% include slide_viewer.liquid decks=slides %}
+        {% endif %}
+
+        {% if handouts.size > 0 %}
+          <h3>Handouts</h3>
+          <ul class="course-files">
+            {% for handout in handouts %}
+              <li>
+                <a href="{{ handout.file | default: handout.url | relative_url }}" target="_blank" rel="noopener">{{ handout.name }}</a>
+                {% if handout.file %}
+                  <a href="{{ handout.file | relative_url }}" class="course-file-download" download aria-label="Download {{ handout.name }}">PDF ↓</a>
+                {% endif %}
+                {% if handout.description %}<span class="course-file-description">{{ handout.description }}</span>{% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+
+        {% if notebooks.size > 0 %}
+          <h3>Notebooks</h3>
+          {% for notebook in notebooks %}
+            {% if notebook.file %}
+              {% comment %} Jupyter notebook exported to HTML (bin/export-notebook): a scrollable preview {% endcomment %}
+              {% assign notebook_href = notebook.file | relative_url %}
+              <iframe class="course-notebook" src="{{ notebook_href }}" title="{{ notebook.name | escape }}" loading="lazy"></iframe>
+            {% else %}
+              {% comment %} marimo notebook. The tag resolves only `src` as a variable, so the caption is written below. {% endcomment %}
+              {% assign notebook_href = notebook.url %}
+              {% al_marimo_embed src=notebook.url %}
+            {% endif %}
+            <p class="caption">
+              {{ notebook.name -}}
+              {%- if notebook.description %}: {{ notebook.description }}{% endif %} ·
+              <a href="{{ notebook_href }}" target="_blank" rel="noopener">open in a new tab</a>
+              {%- if notebook.source %}
+                · <a href="{{ notebook.source }}" target="_blank" rel="noopener">source (.ipynb)</a>
+              {%- endif %}
+            </p>
+          {% endfor %}
+        {% endif %}
+
+        {% if links.size > 0 %}
+          <h3>Links</h3>
+          <div class="project-buttons">
+            {% for link in links %}
+              <a href="{{ link.url | default: link.file | relative_url }}" class="btn btn-sm z-depth-0 project-link" role="button">{{ link.name }}</a>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </section>
+    {% endif %}
+  </div>
+</div>

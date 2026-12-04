@@ -1,5 +1,10 @@
+{% comment %}
+  Course list for /teaching/ and the home page (`limit`): one entry per file in _teachings/, sorted by `importance`.
+  The title and "Read more" link to the course page; a quiet line names the kinds of materials it has.
+{% endcomment %}
+{% assign courses = site.teachings | sort: 'importance' %}
 <div class="teaching mt-3">
-  {% for course in site.data.teaching limit: include.limit %}
+  {% for course in courses limit: include.limit %}
     <div class="row mb-4">
       <div class="col-sm-3">
         <p class="mb-1">
@@ -9,11 +14,7 @@
       </div>
       <div class="col-sm-9">
         <h5 class="mb-1">
-          {% if course.url %}
-            <a href="{{ course.url }}" style="color: inherit">{{ course.title }}</a>
-          {% else %}
-            {{ course.title }}
-          {% endif %}
+          <a href="{{ course.url | relative_url }}" style="color: inherit">{{ course.title }}</a>
           {% if course.code %}
             <span class="text-muted">({{ course.code }})</span>
           {% endif %}
@@ -22,6 +23,16 @@
           {% if course.level %}{{ course.level }}, {% endif %}{{ course.institution }}, {{ course.location }}
         </p>
         <p>{{ course.description }}</p>
+        {% if course.materials %}
+          {% assign kinds = '' | split: '' %}
+          {% assign material_types = course.materials | map: 'type' %}
+          {% if material_types contains 'slides' %}{% assign kinds = kinds | push: 'slides' %}{% endif %}
+          {% if material_types contains 'handout' %}{% assign kinds = kinds | push: 'handouts' %}{% endif %}
+          {% if material_types contains 'notebook' %}{% assign kinds = kinds | push: 'notebooks' %}{% endif %}
+          {% if material_types contains 'link' %}{% assign kinds = kinds | push: 'links' %}{% endif %}
+          <p class="teaching-materials-line">Materials: {{ kinds | join: ' · ' }}</p>
+        {% endif %}
+        <a href="{{ course.url | relative_url }}" class="read-more" role="button">Read more</a>
       </div>
     </div>
     {% if forloop.last == false %}

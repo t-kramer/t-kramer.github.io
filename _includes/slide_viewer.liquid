@@ -1,0 +1,58 @@
+{% comment %}
+  Click-through viewer for PDF slide decks, one slide at a time (assets/js/slide-viewer.js, PDF.js in
+  assets/js/pdfjs/). Used by _layouts/teaching.liquid for `materials` of type `slides`, and usable on its own:
+    {% include slide_viewer.liquid file="assets/pdf/teaching/course/deck.pdf" title="Week 1" %}
+  `decks` is a list of {name, file}; with more than one, buttons above the viewer switch between them. The download
+  link works without JavaScript.
+{% endcomment %}
+{% if include.decks %}
+  {% assign first_file = include.decks.first.file %}
+  {% assign first_name = include.decks.first.name %}
+{% else %}
+  {% assign first_file = include.file %}
+  {% assign first_name = include.title | default: 'Slides' %}
+{% endif %}
+<div
+  class="slide-viewer"
+  data-lib="{{ '/assets/js/pdfjs/pdf.min.mjs' | relative_url }}"
+  data-worker="{{ '/assets/js/pdfjs/pdf.worker.min.mjs' | relative_url }}"
+  data-fonts="{{ '/assets/js/pdfjs/standard_fonts/' | relative_url }}"
+  data-wasm="{{ '/assets/js/pdfjs/wasm/' | relative_url }}"
+>
+  {% if include.decks.size > 1 %}
+    <div class="slide-viewer-decks" role="group" aria-label="Slide decks">
+      {% for deck in include.decks %}
+        <button
+          type="button"
+          class="slide-viewer-button slide-viewer-deck"
+          data-src="{{ deck.file | relative_url }}"
+          data-name="{{ deck.name | escape }}"
+          data-slug="{{ deck.name | slugify }}"
+          aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+        >
+          {{ deck.name }}
+        </button>
+      {% endfor %}
+    </div>
+  {% endif %}
+  <div
+    class="slide-viewer-stage"
+    tabindex="0"
+    role="region"
+    aria-label="Slides. Use the arrow keys to move between slides."
+    data-src="{{ first_file | relative_url }}"
+    data-name="{{ first_name | escape }}"
+    data-slug="{{ first_name | slugify }}"
+  >
+    <p class="slide-viewer-status">Slides load when you scroll here.</p>
+  </div>
+  <div class="slide-viewer-controls">
+    <button type="button" class="slide-viewer-button slide-viewer-prev" aria-label="Previous slide" disabled>←</button>
+    <span class="slide-viewer-count" aria-live="polite">– / –</span>
+    <button type="button" class="slide-viewer-button slide-viewer-next" aria-label="Next slide" disabled>→</button>
+    <span class="slide-viewer-title">{{ first_name }}</span>
+    <button type="button" class="slide-viewer-button slide-viewer-fullscreen" hidden>Full screen</button>
+    <a class="slide-viewer-button slide-viewer-download" href="{{ first_file | relative_url }}" download>PDF ↓</a>
+  </div>
+</div>
+<script defer src="{{ '/assets/js/slide-viewer.js' | relative_url | bust_file_cache }}"></script>
