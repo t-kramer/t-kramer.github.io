@@ -6,15 +6,15 @@ overrides:
     gem_version: 1.0.15
     upstream_path: _includes/news.liquid
     upstream_sha256: 2a37611539b5b3d59050cc20b8d008ca070e253d953724f6499a422e9b186f63
-    local_sha256: 87aaf51f1cb86fa688ee4b7176c57937b47217bfda10610621d05afc6756a3fd
-    acknowledged_at: "2026-11-13"
+    local_sha256: a4a48bec7dc478315af1041094a726908df563908eafba3ee5495b9dc93d9833
+    acknowledged_at: "2026-12-04"
   _layouts/about.liquid:
     owner: al_folio_core
     gem_version: 1.0.15
     upstream_path: _layouts/about.liquid
     upstream_sha256: 2c28eb83b71fe65f252202c11f0b4a19a9b6f1faccdc870b4f91c4ea51d0c6f1
-    local_sha256: 2a91c41e716fca73f6bce50085108919b883df05d9b1d2706d9302ea9caa5abc
-    acknowledged_at: "2026-11-13"
+    local_sha256: ec51e4e69cc0fd00929b77c2eae820cc2cce2c8a14f0a681e59810fe7e09d927
+    acknowledged_at: "2026-12-04"
   assets/css/main.scss:
     owner: al_folio_core
     gem_version: 1.0.15
