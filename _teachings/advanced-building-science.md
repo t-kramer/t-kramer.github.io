@@ -12,6 +12,10 @@ description: >
   Building science for future architects: passive design, thermal comfort and building performance simulation for
   sustainable, high-performing buildings. I co-developed and coordinated the course, lectured, and led the weekly
   computer labs.
+materials:
+  - name: "Lecture: Thermal Behaviour of Buildings"
+    type: slides
+    file: assets/pdf/teaching/advanced-building-science/lecture-building-thermal-behaviour.pdf
 ---
 
 ## About the course
