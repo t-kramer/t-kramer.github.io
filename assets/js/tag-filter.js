@@ -18,7 +18,10 @@
     });
     buttons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.tag === active)));
     // Open a collapsed filter group (e.g. "filter by topic") when its tag is active, so the selection is visible
-    buttons.find((button) => button.dataset.tag === active)?.closest("details")?.setAttribute("open", "");
+    buttons
+      .find((button) => button.dataset.tag === active)
+      ?.closest("details")
+      ?.setAttribute("open", "");
     if (empty) empty.hidden = shown > 0;
   }
 

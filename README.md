@@ -20,19 +20,19 @@ bundle exec jekyll serve --livereload   # http://localhost:4000, rebuilds and re
 
 ## Where things live
 
-| Page / element                      | Edit                                                                                      |
-| ----------------------------------- | ----------------------------------------------------------------------------------------- |
-| Home page text, highlight card      | `_pages/about.md`                                                                         |
-| Home page sections (on/off, counts) | front matter of `_pages/about.md`                                                         |
-| News                                | `_news/*.md`                                                                              |
-| Publications                        | `_bibliography/papers.bib`                                                                |
-| Venue badges (B&E, E&B, …)          | `_data/venues.yml`                                                                        |
-| Projects                            | `_projects/*.md` (list page: `_pages/projects.html`)                                      |
-| Teaching                            | `_teachings/*.md`, PDFs in `assets/pdf/teaching/`                                         |
-| Social icons                        | `_data/socials.yml`                                                                       |
-| Name, site description, fonts URL   | `_config.yml`                                                                             |
-| Colours, fonts, spacing             | `_sass/_custom.scss` (variables at the top)                                               |
-| Images                              | `assets/img/` (`projects/`, `publication_preview/`, `prof_pic.jpg`)                       |
+| Page / element                      | Edit                                                                |
+| ----------------------------------- | ------------------------------------------------------------------- |
+| Home page text, highlight card      | `_pages/about.md`                                                   |
+| Home page sections (on/off, counts) | front matter of `_pages/about.md`                                   |
+| News                                | `_news/*.md`                                                        |
+| Publications                        | `_bibliography/papers.bib`                                          |
+| Venue badges (B&E, E&B, …)          | `_data/venues.yml`                                                  |
+| Projects                            | `_projects/*.md` (list page: `_pages/projects.html`)                |
+| Teaching                            | `_teachings/*.md`, PDFs in `assets/pdf/teaching/`                   |
+| Social icons                        | `_data/socials.yml`                                                 |
+| Name, site description, fonts URL   | `_config.yml`                                                       |
+| Colours, fonts, spacing             | `_sass/_custom.scss` (variables at the top)                         |
+| Images                              | `assets/img/` (`projects/`, `publication_preview/`, `prof_pic.jpg`) |
 
 ---
 
@@ -136,10 +136,10 @@ Longer write-up in Markdown. Images:
 - `role` is one of four values (title case), defined in `_data/project_roles.yml`. `jekyll build` prints a
   warning for anything else. Put details of what you did in `contributions`, e.g. "Co-investigator on the grant".
 
-  | Role                | Use when you…                                                          |
-  | ------------------- | ---------------------------------------------------------------------- |
+  | Role                | Use when you…                                                           |
+  | ------------------- | ----------------------------------------------------------------------- |
   | **Lead Researcher** | led the study (design, data collection, analysis), usually first author |
-  | **Lead Developer**  | led building the tool, software or hardware                            |
+  | **Lead Developer**  | led building the tool, software or hardware                             |
   | **Collaborator**    | are in the core team and shape the direction (co-investigator, co-lead) |
   | **Contributor**     | delivered a defined part of a project led by others                     |
 
@@ -170,36 +170,35 @@ appear on the home page (`teaching.limit` in `_pages/about.md`).
 ```yaml
 ---
 title: Advanced Building Science
-description: >                         # short text for the lists (required)
+description: > # short text for the lists (required)
   A few sentences about the course and your role.
-importance: 2                          # order in the lists (lower = higher up); newest course first
-code: DAN104                           # optional
-level: Master of Architecture          # optional
+importance: 2 # order in the lists (lower = higher up); newest course first
+code: DAN104 # optional
+level: Master of Architecture # optional
 institution: Queensland University of Technology (QUT)
 location: Brisbane, Australia
 period: 2021 – 2023
 role: Lecturer
-course_url: https://...                # optional: official course page, shown as "Course page" (not `url`, see below)
-materials:                             # optional: shown under "Materials" on the course page
+course_url: https://... # optional: official course page, shown as "Course page" (not `url`, see below)
+materials: # optional: shown under "Materials" on the course page
   - name: Week 3 – Passive design
-    type: slides                       # PDF in the slide viewer
+    type: slides # PDF in the slide viewer
     file: assets/pdf/teaching/dan104/week-03-passive-design.pdf
   - name: Lab 2 – Energy simulation
-    type: handout                      # PDF link with a download link next to it
+    type: handout # PDF link with a download link next to it
     file: assets/pdf/teaching/dan104/lab-02.pdf
     description: Optional line under the link.
   - name: Workshop notebook
-    type: notebook                     # Jupyter notebook exported to HTML: scrollable preview with outputs
+    type: notebook # Jupyter notebook exported to HTML: scrollable preview with outputs
     file: assets/jupyter/workshop.html
-    source: https://github.com/.../workshop.ipynb   # optional: "source (.ipynb)" link
+    source: https://github.com/.../workshop.ipynb # optional: "source (.ipynb)" link
   - name: Python basics
-    type: notebook                     # or a marimo notebook: embedded and runnable in the browser
+    type: notebook # or a marimo notebook: embedded and runnable in the browser
     url: https://marimo.app/l/abc123
   - name: Lecture recording
-    type: link                         # button
+    type: link # button
     url: https://...
 ---
-
 Longer write-up in Markdown (what the course covers, how it was taught, your role).
 ```
 
@@ -238,15 +237,15 @@ Change the heading, paragraphs and link, or delete the block to remove it. Styli
 
 Front matter of `_pages/about.md`:
 
-| Key                                    | Effect                                                |
-| -------------------------------------- | ----------------------------------------------------- |
-| `announcements.enabled` / `.limit`     | news section and number of items                      |
-| `selected_papers`                      | publications with `selected = {true}`                 |
-| `latest_projects.enabled` / `.limit`   | projects with `featured: true`                        |
-| `teaching.enabled` / `.limit`          | courses with the lowest `importance` in `_teachings/` |
-| `social`                               | icons at the bottom                                   |
-| `occupants`                            | pixel occupants in the margins (currently `false`)    |
-| `subtitle`                             | the line under your name                              |
+| Key                                  | Effect                                                |
+| ------------------------------------ | ----------------------------------------------------- |
+| `announcements.enabled` / `.limit`   | news section and number of items                      |
+| `selected_papers`                    | publications with `selected = {true}`                 |
+| `latest_projects.enabled` / `.limit` | projects with `featured: true`                        |
+| `teaching.enabled` / `.limit`        | courses with the lowest `importance` in `_teachings/` |
+| `social`                             | icons at the bottom                                   |
+| `occupants`                          | pixel occupants in the margins (currently `false`)    |
+| `subtitle`                           | the line under your name                              |
 
 The profile photo is `assets/img/prof_pic.jpg` (keep it around 1200 px tall; it is shown about 150 px wide).
 
@@ -273,11 +272,11 @@ The variables at the top control most of the look:
 
 These files replace their counterparts in the `al_folio_core` gem:
 
-| File                              | Why                                                              |
-| --------------------------------- | ---------------------------------------------------------------- |
-| `_layouts/about.liquid`           | `about-page` class, projects/teaching sections, occupants        |
-| `assets/css/main.scss`            | loads `_sass/_custom.scss`                                       |
-| `_includes/news.liquid`           | month + year dates, tag labels, tag filter on `/news/`           |
+| File                    | Why                                                       |
+| ----------------------- | --------------------------------------------------------- |
+| `_layouts/about.liquid` | `about-page` class, projects/teaching sections, occupants |
+| `assets/css/main.scss`  | loads `_sass/_custom.scss`                                |
+| `_includes/news.liquid` | month + year dates, tag labels, tag filter on `/news/`    |
 
 Site-only files (no gem counterpart): `_layouts/project.liquid`, `_includes/latest_projects.liquid`,
 `_includes/project_meta.liquid`, `_includes/project_topics.liquid`, `_includes/teaching.liquid`,

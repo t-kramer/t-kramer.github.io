@@ -332,9 +332,13 @@
   });
 
   // Static frames (reduced motion) still follow the temperature field while scrolling.
-  window.addEventListener("scroll", () => {
-    if (!frame) render();
-  }, { passive: true });
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!frame) render();
+    },
+    { passive: true }
+  );
   window.addEventListener("resize", () => {
     layout();
     sync();

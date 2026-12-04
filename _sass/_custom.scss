@@ -74,9 +74,7 @@ body {
 
 // Faint drafting grid behind everything except the navbar
 body {
-  background-image:
-    linear-gradient(var(--site-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--site-grid) 1px, transparent 1px);
+  background-image: linear-gradient(var(--site-grid) 1px, transparent 1px), linear-gradient(90deg, var(--site-grid) 1px, transparent 1px);
   background-size: 40px 40px;
 }
 
@@ -209,7 +207,6 @@ button:focus-visible {
     border-radius: 2px !important;
     box-shadow: none !important;
   }
-
 }
 
 // Smaller portrait than the al-folio default (30%), as on the reference site
@@ -1034,5 +1031,5 @@ footer.sticky-bottom {
 }
 
 footer.sticky-bottom {
-  font-size: 0.8125rem ;
+  font-size: 0.8125rem;
 }

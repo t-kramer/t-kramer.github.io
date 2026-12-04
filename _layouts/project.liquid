@@ -24,7 +24,9 @@ layout: page
       {% if page.status %}
         <div>
           <dt>Status</dt>
-          <dd><span class="tag-label status-{{ page.status }}">{{ page.status }}</span></dd>
+          <dd>
+            <span class="tag-label status-{{ page.status }}">{{ page.status }}</span>
+          </dd>
         </div>
       {% endif %}
       {% if page.topics %}

@@ -139,7 +139,7 @@
         if (button.getAttribute("aria-pressed") === "true" && started) return;
         selectDeck(button);
         open(1, { updateHash: true });
-      }),
+      })
     );
     prev.addEventListener("click", () => show(current - 1));
     next.addEventListener("click", () => show(current + 1));
@@ -169,9 +169,7 @@
     // Full screen where the browser supports it for elements (not on iPhone)
     if (document.fullscreenEnabled) {
       fullscreen.hidden = false;
-      fullscreen.addEventListener("click", () =>
-        document.fullscreenElement ? document.exitFullscreen() : viewer.requestFullscreen(),
-      );
+      fullscreen.addEventListener("click", () => (document.fullscreenElement ? document.exitFullscreen() : viewer.requestFullscreen()));
       document.addEventListener("fullscreenchange", () => {
         fullscreen.textContent = document.fullscreenElement === viewer ? "Exit full screen" : "Full screen";
         stage.focus();
@@ -202,7 +200,7 @@
         observer.disconnect();
         if (!started) open();
       },
-      { rootMargin: "300px" },
+      { rootMargin: "300px" }
     );
     observer.observe(viewer);
   }

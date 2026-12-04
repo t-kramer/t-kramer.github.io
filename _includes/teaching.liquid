@@ -20,7 +20,8 @@
           {% endif %}
         </h5>
         <p class="mb-1">
-          {% if course.level %}{{ course.level }}, {% endif %}{{ course.institution }}, {{ course.location }}
+          {% if course.level %}{{ course.level }}, {% endif -%}
+          {{- course.institution }}, {{ course.location }}
         </p>
         <p>{{ course.description }}</p>
         {% if course.materials %}

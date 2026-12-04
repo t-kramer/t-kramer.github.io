@@ -75,7 +75,9 @@ layout: page
                 {% if handout.file %}
                   <a href="{{ handout.file | relative_url }}" class="course-file-download" download aria-label="Download {{ handout.name }}">PDF ↓</a>
                 {% endif %}
-                {% if handout.description %}<span class="course-file-description">{{ handout.description }}</span>{% endif %}
+                {% if handout.description -%}
+                  <span class="course-file-description">{{ handout.description }}</span>
+                {%- endif %}
               </li>
             {% endfor %}
           </ul>

@@ -1,3 +1,8 @@
 plugins: ["@shopify/prettier-plugin-liquid"]
 printWidth: 150
 trailingComma: "es5"
+overrides:
+  # Jekyll pages with Liquid logic must stay .html; format them as Liquid, not plain HTML
+  - files: "_pages/*.html"
+    options:
+      parser: "liquid-html"

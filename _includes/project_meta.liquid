@@ -6,6 +6,10 @@
 {% if meta.size > 0 or include.project.status %}
   <p class="project-meta">
     {{- meta | join: ' · ' -}}
-    {% if include.project.status %}<span class="tag-labels"><span class="tag-label status-{{ include.project.status }}">{{ include.project.status }}</span></span>{% endif -%}
+    {% if include.project.status -%}
+      <span class="tag-labels"
+        ><span class="tag-label status-{{ include.project.status }}">{{ include.project.status }}</span></span
+      >
+    {%- endif -%}
   </p>
 {% endif %}
